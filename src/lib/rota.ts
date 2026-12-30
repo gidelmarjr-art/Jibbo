@@ -5,14 +5,17 @@ import { nomeDe, quantosSabores, saborPor, sabores } from './sabores.ts';
 import { useVitrine } from './loja.ts';
 import { guardarLugares, limparVoo, pousar } from './voo.ts';
 
-/* Duas páginas. A inicial tem endereço para cada parte: /favoritos, /sabor/:id, /calculadora, /momentos, /nossa-historia, /minha-caixa, /entrega e /duvidas.
-   A de sabores fica em /sabores, com /sabores/:id para uma barra e /nutricao (ou /nutricao/:id) para o rótulo. */
-const SECOES = ['favoritos', 'nutricao', 'calculadora', 'momentos', 'nossa-historia', 'minha-caixa', 'entrega', 'duvidas'] as const;
+/* Três páginas. A inicial tem endereço para cada parte: /favoritos, /sabor/:id, /calculadora, /momentos, /nossa-historia e /duvidas.
+   A de sabores fica em /sabores, com /sabores/:id para uma barra e /nutricao (ou /nutricao/:id) para o rótulo.
+   A de fazer a caixa fica em /minha-caixa, com /entrega para o fim do pedido. */
+const SECOES = ['favoritos', 'nutricao', 'calculadora', 'momentos', 'nossa-historia', 'entrega', 'duvidas'] as const;
 const BASE = `Jibbo | Barra de proteína em ${quantosSabores} sabores`;
 export const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-type Pagina = 'inicio' | 'sabores';
-const paginaDe = (caminho: string): Pagina => (['sabores', 'nutricao'].includes(caminho.split('/')[1]!) ? 'sabores' : 'inicio');
+type Pagina = 'inicio' | 'sabores' | 'caixa';
+const PAGINAS = new Map<string, Pagina>([['sabores', 'sabores'], ['nutricao', 'sabores'], ['minha-caixa', 'caixa'], ['entrega', 'caixa']]);
+const TITULOS = new Map([['sabores', `Os ${quantosSabores} sabores | Jibbo`], ['nutricao', 'Rótulo | Jibbo'], ['minha-caixa', 'Faça a sua caixa | Jibbo'], ['entrega', 'Entrega | Jibbo']]);
+const paginaDe = (caminho: string): Pagina => PAGINAS.get(caminho.split('/')[1]!) ?? 'inicio';
 /** A página de agora, e se as barras ainda estão voando de uma para a outra. */
 export const usePagina = create<{ pagina: Pagina; voando: boolean }>()(() => ({ pagina: paginaDe(location.pathname), voando: /^\/sabores/.test(location.pathname) && !semMovimento() }));
 
@@ -28,7 +31,7 @@ function mostrar(caminho: string, suave: boolean) {
   const [, a = '', b] = caminho.split('/');
   const sabor = ['sabor', 'sabores', 'nutricao'].includes(a) ? saborPor(b) : undefined;
   if (sabor) useVitrine.getState().ir(sabor.id);
-  document.title = sabor ? `${nomeDe(sabor)} | Jibbo` : a === 'sabores' ? `Os ${quantosSabores} sabores | Jibbo` : a === 'nutricao' ? 'Rótulo | Jibbo' : BASE;
+  document.title = sabor ? `${nomeDe(sabor)} | Jibbo` : TITULOS.get(a) ?? BASE;
   const alvo = document.getElementById(a === 'sabor' && sabor ? 'favoritos' : (SECOES as readonly string[]).includes(a) ? a : '');
   let top = alvo ? alvo.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0) : 0;
   if (a === 'sabores' && sabor) top = Math.max(0, scrollY + ateAberta(true));
@@ -46,7 +49,7 @@ async function assentar(montar: boolean, partida = new Map() as ReturnType<typeo
   limparVoo();
 }
 function trocarPagina(caminho: string, posicionar: () => void) {
-  const pagina = paginaDe(caminho), voa = !semMovimento() && !caminho.startsWith('/nutricao'), partida = voa ? guardarLugares() : new Map();
+  const pagina = paginaDe(caminho), voa = !semMovimento() && !/^\/(nutricao|entrega)/.test(caminho), partida = voa ? guardarLugares() : new Map();
   limparVoo();
   // o sabor muda antes da página: as colunas já nascem no tamanho certo, e as barras sabem onde pousar
   useVitrine.getState().ir(caminho.split('/')[2] ?? '');
@@ -58,7 +61,7 @@ function trocarPagina(caminho: string, posicionar: () => void) {
 export function ir(caminho: string) {
   if (location.pathname !== caminho) { history.replaceState({ y: scrollY }, ''); history.pushState(null, '', caminho); }
   if (paginaDe(caminho) === usePagina.getState().pagina) return mostrar(caminho, true);
-  trocarPagina(caminho, () => { mostrar(caminho, false); document.querySelector<HTMLElement>('main > section')?.focus({ preventScroll: true }); });
+  trocarPagina(caminho, () => { mostrar(caminho, false); (document.getElementById(caminho.split('/')[1]!) ?? document.querySelector<HTMLElement>('main > section'))?.focus({ preventScroll: true }); });
 }
 /** Na página de sabores: a barra escolhida vale para as colunas e para o rótulo, e o endereço acompanha. */
 export function escolherBarra(id: string, parte: 'sabores' | 'nutricao') {

@@ -6,15 +6,15 @@ import { type Sabor, nomeDe, real, saborPor, soltoDe } from '../lib/sabores.ts';
 import { voarParaCaixa } from '../lib/voo.ts';
 import { AccordionIngredientes } from './AccordionIngredientes.tsx';
 import { Migalhas } from './Migalhas.tsx';
-import { PorDentro } from './PorDentro.tsx';
+import { ABERTO, PorDentro } from './PorDentro.tsx';
 import { SeletorQuantidade } from './SeletorQuantidade.tsx';
 import { Contador, SeletorSabores } from './SeletorSabores.tsx';
 
 const CORTE = [0.16, 1, 0.3, 1] as const, PORTA = [0.76, 0, 0.18, 1] as const;
 /** Instante da quebra, em ms. Igual ao --estala de .cena no CSS. */
 const ESTALA = 160;
-/** Parte da rolagem em que a barra fica parada na tela, só respirando. A cena tem 340svh de rolagem: 0.24 são uns 80svh. */
-const ESPERA = 0.24;
+/** Parte da rolagem em que a barra fica parada na tela, só respirando. A cena tem 270svh de rolagem: 0.3 são uns 80svh. */
+const ESPERA = 0.3;
 
 /** Onde cada ingrediente para: x, y e tamanho em alturas da barra; giro em graus; frente = passa na frente das metades. */
 const SOLTOS = [
@@ -33,7 +33,7 @@ export function Favoritos() {
   const chegou = useInView(palco, { once: true, amount: 0.45 });
   const { scrollYProgress } = useScroll({ target: cena, offset: ['start start', 'end end'] });
   /** 0 = barra na hero; 1 = as metades saíram da tela e só se vê o lado de dentro. */
-  const abre = useTransform(scrollYProgress, [ESPERA, 0.5], [0, reduz ? 0 : 1]), folga = useTransform(scrollYProgress, [0, ESPERA], [0, reduz ? 0 : 1]), some = useTransform(abre, [0, 0.12], [1, 0]);
+  const abre = useTransform(scrollYProgress, [ESPERA, ABERTO], [0, reduz ? 0 : 1]), folga = useTransform(scrollYProgress, [0, ESPERA], [0, reduz ? 0 : 1]), some = useTransform(abre, [0, 0.12], [1, 0]);
 
   return (
     <section ref={cena} id="favoritos" tabIndex={-1} className="cena" aria-labelledby="t-favoritos">
@@ -88,7 +88,7 @@ function Barra({ sabor, abre, folga }: { sabor: Sabor; abre: MotionValue<number>
     <motion.div style={{ opacity: some }}>
       <motion.div exit={{ opacity: 0, scale: 0.7, transition: { duration: 0.22 } }}>
         {SOLTOS.map((s, i) => s.frente === frente && (
-          <div key={i} className="solto" style={{ '--x': s.x, '--y': s.y, '--t': s.t, '--g': `${s.g}deg`, '--d': `${2.6 + i * 0.35}s` } as CSSProperties}><img src={soltoDe(sabor, i)} alt="" /></div>
+          <div key={i} data-i={i} className="solto" style={{ '--x': s.x, '--y': s.y, '--t': s.t, '--g': `${s.g}deg`, '--d': `${2.6 + i * 0.35}s` } as CSSProperties}><img src={soltoDe(sabor, i)} alt="" /></div>
         ))}
       </motion.div>
     </motion.div>
@@ -123,7 +123,7 @@ function Controles({ sabor, abre }: { sabor: Sabor; abre: MotionValue<number> })
       <div className="chega flex gap-2 max-md:w-full" style={{ '--i': 1 } as CSSProperties}>
         {sabor.disponivel ? (
           <>
-            <div className="[&>div]:h-14"><SeletorQuantidade valor={qtd} mudar={setQtd} min={1} rotulo={`Quantidade de ${nomeDe(sabor)}`} fundo="bg-fundo/70" /></div>
+            <div className="[&>div]:h-14"><SeletorQuantidade valor={qtd} mudar={setQtd} min={1} rotulo={`Quantidade de ${nomeDe(sabor)}`} fundo="bg-fundo" /></div>
             <button type="button" className="botao max-md:flex-1 max-md:gap-3! max-md:px-3! max-md:whitespace-nowrap max-[380px]:gap-2! max-[380px]:text-[0.9375rem]!" onClick={(e) => { colocar(sabor.id, qtd); voarParaCaixa(e.currentTarget, sabor.foto); }}>Colocar na caixa <span className="numero">{real(sabor.preco * qtd)}</span></button>
           </>
         ) : (

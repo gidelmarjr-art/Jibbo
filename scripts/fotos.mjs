@@ -85,6 +85,9 @@ const DERIVADOS = {
   paodemel: { de: 'baunilha', capa: 'chocolate', massa: 'especiaria', calda: ['baunilha', 'mel'] },
   violeta: { de: 'mirtilo', capa: 'chocolate', calda: ['mirtilo', 'uva'] },
   cafe: { de: 'amendoa', capa: 'cafe', calda: ['morango', 'cafe'] },
+  matcha: { de: 'baunilha', capa: 'matcha', calda: ['morango', 'matcha'] },
+  caramelo: { de: 'cookie', capa: 'caramelo', massa: 'dourada', calda: ['amendoa', 'caramelo'] },
+  intenso: { de: 'amendoa', capa: 'negro', calda: ['cookie'] },
 };
 const medidas = {};
 const tarefas = [];

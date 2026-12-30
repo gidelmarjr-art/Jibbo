@@ -16,6 +16,9 @@ const TOM = {
   uva: ['#1d0f38', '#46307e', '#6f58ad', '#d9cef4'],
   especiaria: ['#2a1409', '#6d3f20', '#a56d3f', '#e9c698'],
   dourada: ['#5d3a1a', '#b0824c', '#d9b47d', '#f8e6c4'],
+  matcha: ['#3c4a14', '#7d9334', '#b1c363', '#eff4d0'],
+  caramelo: ['#43180a', '#94431a', '#c66d2c', '#f8c98f'],
+  negro: ['#0b0504', '#22110c', '#41241a', '#b48f79'],
 };
 
 /** Onde está o recheio em cada foto (quadro de 720 x 420). Fora daqui é capa. */

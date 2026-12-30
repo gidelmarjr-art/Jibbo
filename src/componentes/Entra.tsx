@@ -13,7 +13,7 @@ export const Titulo = ({ linhas, className = '', id, nivel = 2 }: { linhas: stri
   const H = nivel === 1 ? motion.h1 : motion.h2;
   return <H id={id} className={`titulo text-chamada ${className}`} initial="fora" whileInView="dentro" viewport={{ once: true, margin: '0px 0px -10% 0px' }}>
     {linhas.map((l, i) => (
-      <span key={l} className="-mt-[0.14em] block overflow-hidden pt-[0.18em]">
+      <span key={l} className="-mt-[0.14em] -mb-[0.14em] block overflow-hidden pt-[0.18em] pb-[0.14em]">
         <motion.span className="block" variants={{ fora: { y: '112%' }, dentro: { y: 0, transition: { duration: 0.9, delay: i * 0.09, ease: [0.16, 1, 0.3, 1] } } }}>{l}{i < linhas.length - 1 ? ' ' : ''}</motion.span>
       </span>
     ))}

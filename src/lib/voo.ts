@@ -1,4 +1,6 @@
+import type { Espacos } from './caixa-regras.ts';
 import { semMovimento } from './rota.ts';
+import { saborPor } from './sabores.ts';
 
 /** A embalagem salta do botão até "Minha caixa", no topo. */
 export function voarParaCaixa(de: HTMLElement, foto: string) {
@@ -84,3 +86,34 @@ export async function pousar(partida: Lugares, montar: boolean): Promise<void> {
   await Promise.race([Promise.all(fim).catch(() => {}), new Promise((ok) => setTimeout(ok, 1700))]);
 }
 export const limparVoo = () => parar();
+
+/* ---------- da fileira para a caixa, e de volta ----------
+   Compara a caixa de antes com a de agora: a barra que entrou salta da fileira e deita no espaço dela; a que saiu volta a ficar em pé. */
+export function revoada(antes: Espacos, agora: Espacos, caixa: HTMLElement, fileira: HTMLElement) {
+  if (antes === agora || antes.length !== agora.length || semMovimento() || document.hidden) return;
+  const viagens = agora.flatMap((id, i) => [...(antes[i] && antes[i] !== id && !id ? [{ i, id: antes[i], entra: false }] : []), ...(id && antes[i] !== id ? [{ i, id, entra: true }] : [])]);
+  const espera = Math.min(55, 520 / viagens.length), subiu = new Set<string>();
+  viagens.forEach(({ i, id, entra }, ordem) => {
+    const lugar = caixa.children[i]?.querySelector<HTMLElement>('.espaco'), emPe = fileira.querySelector<HTMLImageElement>(`[data-barra="${id}"]`);
+    if (!lugar || !emPe) return;
+    const a = emPe.getBoundingClientRect(), b = lugar.getBoundingClientRect(), k = a.height / b.width;
+    // no celular a fileira rola: a barra que está fora da tela sai da beirada
+    const dx = Math.min(innerWidth + 40, Math.max(-40, a.x + a.width / 2)) - (b.x + b.width / 2), dy = a.y + a.height / 2 - (b.y + b.height / 2);
+    const viajante = document.createElement('div'), img = new Image(), tempo = { duration: entra ? 640 : 460, delay: ordem * espera, fill: 'both' } as const;
+    viajante.className = 'viajante'; viajante.setAttribute('aria-hidden', 'true');
+    img.src = `/img/${saborPor(id)!.foto}-deitada.webp`; img.alt = '';
+    Object.assign(viajante.style, { left: `${b.x}px`, top: `${b.y + scrollY}px`, width: `${b.width}px`, height: `${b.height}px` });
+    viajante.append(img); document.body.append(viajante);
+    const anda = (q: [string, string]) => (entra ? q : q.toReversed());
+    viajante.animate({ translate: anda([`${dx}px 0`, '0 0']) }, { ...tempo, easing: entra ? 'cubic-bezier(.55,0,.2,1)' : 'cubic-bezier(.4,0,.6,1)' });
+    img.animate({ rotate: anda(['-90deg', '0deg']), scale: anda([`${k}`, '1']) }, { ...tempo, easing: 'cubic-bezier(.45,0,.15,1)' });
+    if (!entra) img.animate({ opacity: [1, 1, 0] }, tempo);
+    // primeiro para cima, depois para o lado: sai da fileira sem atropelar as vizinhas
+    void img.animate({ translate: anda([`0 ${dy}px`, '0 0']) }, { ...tempo, easing: entra ? 'cubic-bezier(.2,.75,.25,1)' : 'cubic-bezier(.6,0,.8,.4)' }).finished.finally(() => viajante.remove());
+    if (!entra) return;
+    lugar.querySelector('img')?.animate({ opacity: [0, 0] }, { duration: tempo.duration + tempo.delay });
+    // e a próxima da fila sobe no lugar da que saiu
+    if (!subiu.has(id)) emPe.animate([{ translate: '0 45%', opacity: 0 }, { translate: '0 0', opacity: 1 }], { duration: 520, delay: tempo.delay + 90, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+    subiu.add(id);
+  });
+}

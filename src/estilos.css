@@ -204,7 +204,7 @@ button:disabled { cursor: not-allowed; }
 @media (min-width: 1024px) { .topo { display: grid; grid-template-columns: 1fr auto 1fr; } }
 
 /* ---------- favoritos: um sabor por tela ---------- */
-.cena { --m: clamp(1.4rem, 3.6vw, 3.4rem); position: relative; height: 440svh; --h: min(33svh, 19.5vw); --vao: calc(var(--h) * 0.5); --estala: 0.16s; --meio: 55.5%; }
+.cena { --m: clamp(1.4rem, 3.6vw, 3.4rem); position: relative; height: 370svh; --h: min(33svh, 19.5vw); --vao: calc(var(--h) * 0.5); --estala: 0.16s; --meio: 55.5%; }
 /* o dedo na horizontal troca o sabor; sem isto, o navegador entende como "voltar" */
 .palco { touch-action: pan-y pinch-zoom; position: sticky; top: min(0px, calc(100svh - 40rem)); height: max(100svh, 40rem); overflow: hidden; background: var(--color-fundo); }
 .recorte { clip-path: inset(var(--borda) round var(--rg)); }
@@ -230,6 +230,7 @@ button:disabled { cursor: not-allowed; }
 .splash { position: absolute; width: calc(var(--h) * 2.15); left: calc(var(--h) * -1.075); top: calc(var(--h) * -1.06); animation: estoura 0.7s var(--ease-corte) calc(var(--estala) + 0.03s) both; }
 @keyframes estoura { from { transform: scale(0.05) rotate(-24deg); opacity: 0; } 12% { opacity: 1; } to { transform: none; } }
 .solto { position: absolute; left: 0; top: 0; width: calc(var(--h) * var(--t)); translate: -50% -50%; animation: voa 0.9s var(--ease-corte) calc(var(--estala) + 0.02s) both; }
+@media (min-width: 801px) and (max-aspect-ratio: 7/5) { .solto[data-i='4'] { display: none; } } /* em tela quase quadrada, ele caía em cima do texto */
 .solto > img { width: 100%; animation: boia var(--d) ease-in-out calc(var(--estala) + 1s) infinite alternate; }
 @keyframes voa { from { transform: scale(0.1); opacity: 0; } 10% { opacity: 1; } to { transform: translate(calc(var(--h) * var(--x)), calc(var(--h) * var(--y))) rotate(var(--g)); } }
 @keyframes boia { to { transform: translateY(7%) rotate(5deg); } }
@@ -255,10 +256,22 @@ button:disabled { cursor: not-allowed; }
 
 /* ---------- por dentro da barra ---------- */
 .dentro { position: absolute; inset: 0; z-index: 5; background: var(--color-noite); color: var(--color-fundo); }
-.dentro-foto { position: absolute; left: 0; top: 50%; translate: 0 -50%; width: max(100%, calc(max(100svh, 40rem) * 16 / 9)); aspect-ratio: 16/9; }
+.dentro-foto { position: absolute; left: 0; top: 0; width: max(100%, calc(max(100svh, 40rem) * 16 / 9)); aspect-ratio: 16/9; }
 .dentro-foto > img { width: 100%; height: 100%; }
-.ponto { position: absolute; border-radius: 99px; width: 0.7rem; height: 0.7rem; translate: -50% -50%; background: var(--color-fundo); transition: scale 0.5s var(--ease-corte), background 0.3s; }
-.ponto[data-ativo='true'] { scale: 2.6; background: var(--color-ceu); }
+.dentro-texto { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.dentro-parte { width: fit-content; padding-block: 0.7svh; pointer-events: auto; transition: opacity 0.25s; }
+.dentro-parte[data-apagada='true'] { opacity: 0.45; }
+
+/* os alfinetes: a cabeça leva o nome, a agulha desce e a ponta fica no ingrediente */
+.alfinete { --haste: calc(clamp(1.6rem, 5.4svh, 3.4rem) * var(--k)); position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; opacity: 0; transform: translateY(-3.5rem); transition: opacity 0.2s, transform 0.25s var(--ease-corte); }
+[data-fincados='true'] > .alfinete { opacity: 1; transform: none; transition: opacity 0.2s calc(var(--i) * 60ms), transform 0.5s var(--ease-corte) calc(var(--i) * 60ms); }
+.alfinete > b { position: absolute; bottom: calc(var(--haste) + 0.3rem); left: 0; translate: -50% 0; padding: 0.42rem 1rem 0.5rem; border-radius: 99px; background: var(--color-fundo); color: var(--color-tinta); font-size: 1.125rem; line-height: 1.2; font-weight: 700; white-space: nowrap; transition: background 0.25s; }
+.alfinete::before { content: ''; position: absolute; left: -0.1875rem; bottom: 0; width: 0.375rem; height: calc(var(--haste) + 0.6rem); background: var(--color-fundo); clip-path: polygon(0 0, 100% 0, 66% 100%, 34% 100%); transition: background 0.25s; }
+.alfinete::after { content: ''; position: absolute; left: 0; top: 0; width: 1.125rem; height: 1.125rem; translate: -50% -50%; border-radius: 99px; background: var(--color-azul); border: 0.1875rem solid var(--color-fundo); transition: scale 0.35s var(--ease-corte), background 0.25s; }
+.alfinete[data-alvo='true'] { z-index: 1; }
+.alfinete[data-alvo='true'] > b, .alfinete[data-alvo='true']::before { background: var(--color-ceu); }
+.alfinete[data-alvo='true']::after { scale: 1.5; }
+@media (min-width: 801px) and (min-aspect-ratio: 159/100) { .alfinete { left: var(--xl); top: var(--yl); } }
 
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .cena { --h: min(19svh, 31vw); --vao: calc(var(--h) * 0.42); --meio: 48%; }
@@ -272,8 +285,33 @@ button:disabled { cursor: not-allowed; }
   .nome-linha > span:last-child[data-acento] { padding-top: 0.2em; } /* o acento da segunda linha não encosta na primeira */
   .controles { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   .mini { height: min(6rem, 12svh); }
-  .dentro-foto { top: 0; left: auto; right: -34vw; translate: none; width: max(134vw, min(178vw, 81.8svh)); }
-  .ponto { width: 0.55rem; height: 0.55rem; }
+  /* a foto desce um pouco: a capa de iogurte não fica atrás do topo. --cobre é o tanto do palco que sobra para cima em tela baixa */
+  .dentro { --cobre: max(0px, 41rem - 100svh); }
+  .dentro-foto { top: calc(4rem + var(--cobre)); left: auto; right: -29vw; width: max(134vw, min(178vw, 81.8svh)); }
+  .dentro-texto { justify-content: flex-end; padding-bottom: 3.5svh; }
+  .dentro-parte { padding-block: 0.45svh; }
+  .alfinete { --haste: calc(clamp(0.9rem, 2.6svh, 2.6rem) * var(--k)); }
+  .alfinete > b { translate: var(--d) 0; padding: 0.2rem 0.65rem 0.28rem; font-size: clamp(0.8125rem, 0.6rem + 1vw, 1.0625rem); }
+  .alfinete::after { width: 0.875rem; height: 0.875rem; }
+}
+
+/* celular baixo: o texto aperta; no mais baixo de todos ficam o título e os alfinetes, que já dizem os nomes */
+@media (max-width: 800px) and (max-height: 740px) {
+  .dentro-foto { right: -24vw; width: max(134vw, min(178vw, 79.5svh)); }
+  .dentro-texto { padding-bottom: 1.25rem; }
+  .dentro-texto > ul { margin-top: 0.4rem; }
+  .dentro-texto > h2 { font-size: 2rem; }
+  .dentro-parte { padding-block: 0.125rem; }
+  .dentro-parte > :first-child { font-size: 1.0625rem; }
+  .dentro-parte > :last-child { font-size: 0.875rem; line-height: 1.25; }
+}
+@media (max-width: 800px) and (max-height: 610px) {
+  .dentro-foto { width: max(134vw, min(178vw, 110svh)); }
+  .dentro-texto > ul { position: absolute; clip-path: inset(50%); }
+}
+@media (min-width: 801px) and (max-height: 800px) {
+  .alfinete { --haste: calc(clamp(1.2rem, 4.4svh, 2.2rem) * var(--k)); }
+  .alfinete > b { padding-block: 0.32rem 0.4rem; font-size: 1rem; }
 }
 
 @media (max-width: 800px) and (max-height: 740px) {
@@ -297,7 +335,7 @@ main > section { scroll-margin-top: calc(var(--topo) - var(--folga)); }
 
 /* ---------- o leque ----------
    Cada embalagem gira em volta do mesmo eixo (--ex, --ey), que fica a --raio da ponta de baixo dela. --h é a altura da embalagem. */
-.leque { --sobe: 0rem; --h: clamp(13rem, min((100vw - 2 * var(--m)) / 3.1, (100svh - var(--topo) - 2.75rem - 1.9 * var(--text-chamada) + var(--sobe)) / 1.66), 40rem); --raio: calc(var(--h) * 0.8); --passo: 9.6deg; --giro: 0deg; --ex: 50%; --ey: calc(var(--h) * 1.87); position: relative; height: calc(var(--h) * 1.66); margin-top: calc(1.25rem - var(--sobe)); }
+.leque { --sobe: 0rem; --h: clamp(13rem, min((100vw - 2 * var(--m)) / 3.1, (100svh - var(--topo) - 2.75rem - 1.9 * var(--text-chamada) + var(--sobe)) / 1.66), 40rem); --raio: calc(var(--h) * 0.8); --giro: 0deg; --ex: 50%; --ey: calc(var(--h) * 1.87); position: relative; height: calc(var(--h) * 1.66); margin-top: calc(1.25rem - var(--sobe)); }
 /* com largura sobrando, o alto do arco entra entre o título e o texto */
 @media (min-width: 1280px) { .leque { --sobe: 3rem; } }
 @media (min-width: 1600px) { .leque { --sobe: 5.5rem; } }
@@ -321,7 +359,7 @@ main > section { scroll-margin-top: calc(var(--topo) - var(--folga)); }
 [data-voando] [data-barra] { opacity: 0; }
 
 /* ---------- colunas de sabores ---------- */
-.colunas { display: flex; gap: 0.6rem; height: clamp(18.25rem, calc((100svh - var(--topo) - 7.5rem) / 2), 27rem); padding-inline: var(--m); --cresce: 4.6; }
+.colunas { display: flex; gap: 0.6rem; height: clamp(18.25rem, calc((100svh - var(--topo) - 7.5rem) / 2), 27rem); padding-inline: var(--m); --cresce: 6; }
 @media (min-width: 1280px) { .colunas { height: clamp(16.25rem, calc((100svh - var(--topo) - 7.5rem) / 2), 27rem); } }
 .colunas + .colunas { margin-top: 0.6rem; }
 .coluna { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--rm); transition: flex-grow 0.7s var(--ease-corte); animation: coluna-sobe 0.75s var(--ease-corte) calc(0.12s + var(--i) * 0.035s) both; }
@@ -332,8 +370,10 @@ main > section { scroll-margin-top: calc(var(--topo) - var(--folga)); }
 .coluna[data-ativa='true'] .coluna-texto { opacity: 1; visibility: visible; translate: 0 -50%; transition: opacity 0.45s 0.22s, translate 0.6s var(--ease-corte) 0.22s; }
 [data-voando] .coluna[data-ativa='true'] .coluna-texto { opacity: 0; translate: 24px -50%; }
 @keyframes coluna-sobe { from { clip-path: inset(100% 0 0 0 round var(--rm)); } to { clip-path: inset(0 0 0 0 round var(--rm)); } }
-@media (min-width: 1024px) and (max-width: 1279px) { .colunas { --cresce: 6; } }
-@media (min-width: 1600px) { .colunas { --cresce: 3.1; } .coluna-texto { width: 27rem; } }
+/* --cresce: quantas colunas fechadas valem uma aberta. Com 8 por fileira, estes números deixam o texto inteiro à vista */
+@media (min-width: 1024px) and (max-width: 1279px) { .colunas { --cresce: 7.2; } }
+@media (min-width: 1600px) { .colunas { --cresce: 5.4; } .coluna-texto { width: 27rem; } }
+@media (min-width: 1880px) { .colunas { --cresce: 4.1; } }
 @media (max-width: 1023px) {
   .colunas { flex-direction: column; height: auto; }
   .coluna { flex: none; height: 5.5rem; transition: height 0.6s var(--ease-corte); }
@@ -344,7 +384,7 @@ main > section { scroll-margin-top: calc(var(--topo) - var(--folga)); }
 }
 
 /* a barra partida, ao lado do rótulo */
-.partida { position: relative; aspect-ratio: 2.1; width: min(100%, 50svh); margin: 0.75rem auto 1rem; }
+.partida { position: relative; aspect-ratio: 2.1; width: min(100%, 42svh); margin: 0.75rem auto 1rem; }
 @media (max-width: 1023px) { .partida { width: 100%; } }
 .partida img { position: absolute; max-width: none; }
 .partida-splash { left: 27%; width: 46%; top: 50%; translate: 0 -50%; }
@@ -404,19 +444,100 @@ main > section { scroll-margin-top: calc(var(--topo) - var(--folga)); }
 .mais::after { rotate: 90deg; }
 .mais.aberto { rotate: 45deg; background: var(--color-tinta); color: var(--color-fundo); }
 
-/* ---------- a caixa ---------- */
-@media (min-width: 1024px) and (max-height: 820px) { .caixa-espacos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ---------- a caixa ----------
+   --w é a largura de uma barra deitada: a maior que cabe nas colunas e nas linhas da caixa, até um limite.
+   --hb é a altura da caixa e --ht a da tampa aberta, que fica com o espaço que sobra em cima. */
+.bandeja-lugar { container-type: size; display: grid; place-items: center; min-width: 0; }
+.bandeja-conjunto { --c: var(--colunas); --l: var(--linhas); --vao: clamp(0.35rem, 0.6cqw, 0.5rem); --pad: clamp(0.65rem, 1.3cqw, 1rem); --pe: 3.75rem; --aba: 4.75rem;
+  --w: min(clamp(19rem, 17vw, 26rem), (100cqw - 2 * var(--pad) - (var(--c) - 1) * var(--vao)) / var(--c), (100cqh - var(--aba) - var(--pad) - var(--pe) - (var(--l) - 1) * var(--vao)) / var(--l) * 3.67);
+  --hb: calc(var(--l) * var(--w) / 3.67 + (var(--l) - 1) * var(--vao) + var(--pad) + var(--pe)); --ht: max(var(--aba), min(var(--hb), 100cqh - var(--hb))); }
+.bandeja { position: relative; padding: var(--pad) var(--pad) 0; background: var(--color-tinta); color: var(--color-fundo); }
+.tampa-dentro { height: calc(var(--ht) + 1px); margin-bottom: -1px; overflow: hidden; }
+.tampa-fora { position: absolute; inset: -6px; z-index: 2; overflow: hidden; border-radius: 12px 12px 32px 32px; }
+/* fechada, a caixa vai para o meio do espaço que a tampa ocupava */
+.bandeja-conjunto { transition: translate 0.6s var(--ease-corte); }
+.bandeja-conjunto[data-fechada] { translate: 0 calc(var(--ht) / -2); transition: translate 0.7s var(--ease-corte) 0.45s; }
+.bandeja-espacos { display: grid; grid-template-columns: repeat(var(--c), var(--w)); gap: var(--vao); }
+.bandeja-pe { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: var(--pe); padding-inline: 0.35rem; white-space: nowrap; }
 .espaco { position: relative; display: block; width: 100%; aspect-ratio: 3.67; border-radius: 0.9rem; overflow: hidden; background: #0b1428; transition: background 0.2s; }
 .espaco > img { position: absolute; inset: 0; width: 100%; height: 100%; animation: cai 0.55s var(--ease-corte) both; }
-.espaco > i { position: absolute; left: 50%; top: 50%; width: 1.1rem; height: 1.1rem; translate: -50% -50%; transition: rotate 0.4s var(--ease-corte); }
-.espaco > i::before, .espaco > i::after { content: ''; position: absolute; inset: calc(50% - 1px) 0; background: #a8b4cf; }
-.espaco > i::after { rotate: 90deg; }
-@media (hover: hover) { .espaco:hover { background: #2b3c66; } .espaco:hover > i { rotate: 90deg; } .espaco:hover > img { filter: brightness(1.06); } }
+/* o sinal de tirar, que só aparece quando o mouse ou o foco está na barra */
+.espaco > i { position: absolute; right: 0.6rem; top: 50%; width: 1.9rem; height: 1.9rem; border-radius: 99px; background: var(--color-fundo); translate: 0 -50%; scale: 0; transition: scale 0.25s var(--ease-corte); }
+.espaco > i::before { content: ''; position: absolute; left: 28%; right: 28%; top: calc(50% - 1.5px); height: 3px; border-radius: 9px; background: var(--color-tinta); }
+.espaco:focus-visible > i { scale: 1; }
+.espaco:focus-visible { outline-color: var(--color-fundo); outline-offset: -4px; }
+@media (hover: hover) { .espaco:hover > i { scale: 1; } }
 @keyframes cai { from { transform: translateY(-46px) scale(1.12); opacity: 0; } 55% { opacity: 1; } }
+.viajante { position: absolute; z-index: 45; pointer-events: none; }
+.viajante img { width: 100%; height: 100%; max-width: none; }
 
-dialog { margin: auto; border: 0; padding: 0; border-radius: var(--rg); background: var(--color-fundo); color: var(--color-tinta); max-width: min(46rem, calc(100vw - 2rem)); max-height: min(52rem, calc(100dvh - 2rem)); overscroll-behavior: contain; }
-dialog::backdrop { background: rgb(11 20 40 / 0.72); }
-dialog[open] { animation: chega 0.4s var(--ease-corte); }
+/* o que está impresso na tampa, por dentro e por fora */
+.tampa { container-type: size; position: relative; width: 100%; height: 100%; overflow: hidden; transition: background 0.4s, color 0.4s; }
+.tampa-texto { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(0.7rem, 8cqh, 1.75rem) clamp(1.1rem, 2.6cqw, 2rem); font-size: clamp(1.0625rem, 6cqh, 1.375rem); }
+.tampa-barra { right: 49%; justify-content: center; gap: 0.35rem; animation: chega 0.4s var(--ease-corte); }
+.tampa-nome { font-size: clamp(1.625rem, min(6.4cqw, 26cqh), 4rem); line-height: 0.96; }
+.tampa-marca { align-self: flex-start; font-size: min(20cqw, 62cqh); line-height: 0.86; }
+.tampa-foto { position: absolute; right: 2.5cqw; top: 50%; width: min(46%, 185cqh); aspect-ratio: 2.1; translate: 0 -50%; }
+.tampa-foto img { position: absolute; top: 50%; translate: 0 -50%; max-width: none; }
+.tampa-foto img:nth-child(1) { left: 27%; width: 46%; animation: chega 0.45s var(--ease-corte); }
+.tampa-foto img:nth-child(2) { left: 0; width: 45%; animation: metade 0.5s var(--ease-corte); --de: 14%; }
+.tampa-foto img:nth-child(3) { right: 0; width: 45%; animation: metade 0.5s var(--ease-corte); --de: -14%; }
+@keyframes metade { from { transform: translateX(var(--de)); } }
+/* tampa bem baixa: só o nome e a foto, em uma linha */
+@container (max-height: 6.5rem) { .tampa-texto:not(.tampa-barra) { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.5rem; right: 40%; } .tampa-texto { line-height: 1.2; } .tampa-foto { width: min(38%, 230cqh); } .tampa-marca { font-size: 2.75rem; line-height: 1; } }
+@container (max-height: 6.5rem) and (max-width: 40rem) { .tampa-texto { padding-block: 0; } .tampa-texto:not(.tampa-barra) { right: 48%; } .tampa-texto:not(.tampa-barra) > .marca, .tampa-barra > p:last-child { display: none; } .tampa-barra { right: 46%; } .tampa-nome { font-size: 1.625rem; } .tampa-foto { width: 40%; } }
+/* tampa em pé, no celular com a caixa grande */
+@container (max-aspect-ratio: 1/1) { .tampa-foto { width: 94%; right: 3%; top: 56%; } }
+
+/* escolha entre poucas opções, em uma pílula só */
+.escolha { display: flex; gap: 0.25rem; padding: 0.3rem; border-radius: 99px; background: var(--fundo, var(--color-painel)); }
+.escolha label { flex: 1; display: grid; place-items: center; min-height: 2.875rem; padding-inline: 0.5rem; border-radius: 99px; text-align: center; cursor: pointer; transition: background 0.25s, color 0.25s; }
+.escolha label:has(:checked) { background: var(--color-tinta); color: var(--color-fundo); }
+.escolha label:has(:focus-visible) { outline: 3px solid var(--color-tinta); outline-offset: 2px; }
+@media (hover: hover) { .escolha label:not(:has(:checked)):hover { background: #d5dded; } }
+
+/* ---------- a página de fazer a caixa ---------- */
+.oficina { display: grid; grid-template-columns: minmax(0, 1fr); padding: var(--topo) var(--m) 0; }
+.oficina-controles { display: flex; flex-direction: column; min-width: 0; }
+.oficina-atalhos { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.75rem; margin-top: 0.25rem; }
+.fileira-cartao { --bh: clamp(5.25rem, 12svh, 8rem); position: sticky; bottom: 0; z-index: 20; order: 3; min-width: 0; margin-inline: calc(-1 * var(--m)); padding-top: 0.75rem; border-radius: var(--rg) var(--rg) 0 0; background: var(--color-painel); }
+.fileira { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(5.5rem, 25.5vw, 6.25rem); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0.25rem calc(var(--m) - 0.4rem) 0; }
+.fileira-conta { padding: 0.5rem var(--m) max(0.75rem, env(safe-area-inset-bottom)); }
+.lugar { display: flex; flex-direction: column; align-items: center; min-width: 0; text-align: center; }
+.lugar-barra { display: grid; justify-items: center; width: 100%; border-radius: 1rem; transition: translate 0.4s var(--ease-corte); }
+.lugar-barra img { width: auto; height: var(--bh); }
+.lugar-barra:active { translate: 0 -4%; }
+.lugar-barra:disabled { opacity: 0.4; }
+@media (hover: hover) { .lugar-barra:not(:disabled):hover { translate: 0 -7%; } }
+.lugar-nome { margin-top: 0.4rem; font-size: 0.875rem; line-height: 1.1; font-weight: 700; }
+.lugar-conta { display: flex; align-items: center; justify-content: center; gap: 0.1rem; min-height: 2.25rem; font-size: 0.9375rem; }
+/* o contador é uma pílula só, para não se confundir com o do vizinho */
+div.lugar-conta { gap: 0; min-height: 0; margin-block: 0.1875rem; border-radius: 99px; background: var(--color-fundo); }
+.lugar-conta button { width: 1.875rem; height: 1.875rem; }
+.lugar-conta output { min-width: 1.375rem; font-size: 1.0625rem; }
+@media (min-width: 1024px) and (max-width: 1439px) { .lugar-conta button { width: 1.625rem; height: 1.625rem; } .lugar-conta output { min-width: 1.125rem; } div.lugar-conta { margin-block: 0.3125rem; } }
+@media (max-width: 1023px) and (max-height: 700px) { .fileira-cartao { --bh: 4.5rem; padding-top: 0.4rem; } }
+@media (max-width: 1023px) {
+  .oficina-controles { display: contents; }
+  .bandeja-lugar { container-type: inline-size; order: 1; margin-top: 0.75rem; }
+  .oficina-atalhos { order: 2; margin-block: 0.25rem 1rem; }
+  .bandeja-conjunto { --c: 2; --l: calc(var(--colunas) * var(--linhas) / 2); --aba: 4.25rem; --pe: 3.25rem; --w: calc((100cqw - 2 * var(--pad) - var(--vao)) / 2); --ht: var(--aba); }
+}
+@media (min-width: 1024px) {
+  .oficina { min-height: 100svh; grid-template: minmax(19rem, 1fr) auto / minmax(21rem, 33%) minmax(0, 1fr); gap: clamp(0.75rem, 2svh, 1.25rem) 3vw; padding-bottom: var(--borda); }
+  .fileira-cartao { --bh: clamp(8rem, 21svh, 15rem); position: static; order: 0; grid-column: 1 / -1; margin-inline: calc(var(--borda) - var(--m)); padding: clamp(0.75rem, 1.8svh, 1.25rem) 0 0.5rem; border-radius: var(--rg); }
+  .fileira { grid-auto-columns: minmax(4.75rem, 1fr); padding-inline: clamp(0.5rem, 0.9vw, 1rem); }
+}
+@media (min-width: 1024px) and (max-width: 1249px) { .fileira { scrollbar-width: thin; } }
+/* notebook de tela baixa: sai o texto de apoio, e a fileira continua inteira à vista */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .fileira-cartao { --bh: clamp(5.5rem, 17svh - 1.4rem, 9rem); }
+  .oficina .escolha label { min-height: 2.5rem; }
+  .oficina-apoio { display: none; }
+  .oficina legend.oficina-modo { position: absolute; clip-path: inset(50%); }
+}
+.convite-caixa { height: clamp(17rem, 49svh, 32rem); display: grid; }
+@media (max-width: 1023px) { .convite-caixa { height: auto; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

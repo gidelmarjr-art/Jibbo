@@ -9,7 +9,7 @@ const DUVIDAS = [
   ['Tem opção sem leite ou vegana?', 'Ainda não. Todas levam leite, e a Mel Baunilha e a Pão de Mel levam mel. A lista completa de cada sabor fica no rótulo, aqui na página.'],
   ['Quem tem doença celíaca pode comer?', 'Não é indicado. Todas levam aveia e podem conter trigo, porque dividem a mesma bancada.'],
   ['Quantas posso comer por dia?', 'Pense nela como lanche: uma, às vezes duas. A barra completa o dia, mas não substitui uma refeição.'],
-  ['Posso misturar sabores?', 'Pode, e é a ideia da caixa. São 6, 12 ou 18 espaços, e cada um recebe o sabor que você quiser.'],
+  ['Posso misturar sabores?', 'Pode, e também pode repetir. A caixa leva 4, 6, 8, 12 ou 16 barras: uma de cada, várias iguais ou toda de um sabor só.'],
   ['Até que horas peço para receber amanhã?', 'Até as 14h, com a van da manhã. Depois disso, o entregador da noite ainda atende.'],
   ['Vocês entregam aos domingos?', 'Não. No domingo, no Natal e no Ano-Novo o forno descansa. A entrega volta no dia seguinte.'],
   ['E se um sabor acabar?', 'Ele aparece como esgotado, com a sugestão do sabor mais parecido para pôr no lugar.'],

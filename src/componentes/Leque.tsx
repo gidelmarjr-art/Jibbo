@@ -6,6 +6,8 @@ import { Entra, Titulo } from './Entra.tsx';
 import { Seta } from './SeletorSabores.tsx';
 
 const MEIO = (sabores.length - 1) / 2;
+/** O leque abre sempre o mesmo tanto; com mais sabores, as barras ficam mais juntas. */
+const PASSO = `${115 / (sabores.length - 1)}deg`;
 
 /** Todas as embalagens em um leque que se abre quando aparece. Cada uma leva à página de sabores, já aberta nela. */
 export function Leque() {
@@ -17,7 +19,7 @@ export function Leque() {
         <Titulo id="t-sabores" linhas={[`${QuantosSabores} sabores,`, 'o mesmo corte']} />
         <Entra i={2}><p className="max-w-[34ch] text-lead leading-snug">Toda barra tem 60 g, 20 g de proteína e o mesmo tamanho. Aqui você só escolhe o gosto.</p></Entra>
       </div>
-      <div ref={caixa} className="leque" data-aberto={visto || voltou || undefined}>
+      <div ref={caixa} className="leque" data-aberto={visto || voltou || undefined} style={{ '--passo': PASSO } as CSSProperties}>
         <ul>
           {sabores.map((x, i) => (
             <li key={x.id} data-foco={i === foco || undefined} style={{ '--i': i - MEIO } as CSSProperties} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setFoco(i); }}>

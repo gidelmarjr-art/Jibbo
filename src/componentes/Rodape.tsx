@@ -12,7 +12,7 @@ export function Rodape() {
   const ref = useRef<HTMLDivElement>(null), reduz = useReducedMotion();
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const esq = useTransform(p, [0.15, 0.95], [reduz ? '0vw' : '-42vw', '0vw']), dir = useTransform(p, [0.15, 0.95], [reduz ? '0vw' : '42vw', '0vw']);
-  const letras = 'block font-titulo text-[41vw] lg:text-[min(41vw,max(20rem,(100svh-32rem)/0.8))] leading-[0.8] font-black tracking-[-0.01em] whitespace-nowrap', a = 'inline-block py-1.5 underline-offset-4 lg:py-1 hover:underline', h = 'mb-2 font-titulo text-[1.5rem] font-extrabold';
+  const letras = 'block font-titulo text-[41vw] lg:text-[min(41vw,max(20rem,(100svh-34.25rem)/0.8))] leading-[0.8] font-black tracking-[-0.01em] whitespace-nowrap', a = 'inline-block py-1.5 underline-offset-4 lg:py-1 hover:underline', h = 'mb-2 font-titulo text-[1.5rem] font-extrabold';
   return (
     <footer className="overflow-hidden rounded-t-(--rg) bg-azul pt-(--folga) text-fundo">
       <div className="margem grid gap-x-6 gap-y-12 lg:grid-cols-12">

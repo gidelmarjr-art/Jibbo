@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { type Espacos, type Tamanho, cheios, colocar, completar, redimensionar, tirar, vazia } from './caixa-regras.ts';
+import { type Espacos, MAIOR, type Tamanho, adaptar, cheios, colocar, completar, encher, redimensionar, tirar, vazia } from './caixa-regras.ts';
 import { nomeDe, saborPor, sabores } from './sabores.ts';
 
 /** O sabor que está na hero. A cor dele vale para a página toda. */
@@ -26,16 +26,17 @@ type Caixa = {
   tirar: (id: string) => void;
   trocar: (i: number, id: string | null) => void;
   tamanho: (t: Tamanho) => void;
+  encher: (id: string) => void;
   completar: () => void;
   esvaziar: () => void;
 };
 export const useCaixa = create<Caixa>()(persist((set, get) => ({
-  espacos: vazia(6),
+  espacos: vazia(8),
   colocar: (id, n = 1) => {
     const s = saborPor(id); if (!s?.disponivel) return;
     const r = colocar(get().espacos, id, n), { avisar } = useAviso.getState();
     set({ espacos: r.espacos });
-    if (r.sobraram) avisar(r.entraram ? `Couberam ${r.entraram} de ${n}. A caixa de 18 está cheia.` : 'A caixa de 18 está cheia. Tire uma barra para trocar.');
+    if (r.sobraram) avisar(r.entraram ? `Couberam ${r.entraram} de ${n}. A caixa de ${MAIOR} está cheia.` : `A caixa de ${MAIOR} está cheia. Tire uma barra para trocar.`);
     else if (r.cresceu) avisar(`Sua caixa passou para ${r.espacos.length} barras.`);
     else avisar(`${n > 1 ? `${n} barras de ` : ''}${nomeDe(s)} na caixa. ${cheios(r.espacos)} de ${r.espacos.length}.`);
   },
@@ -46,8 +47,9 @@ export const useCaixa = create<Caixa>()(persist((set, get) => ({
     set({ espacos: r.espacos });
     if (r.sairam) useAviso.getState().avisar(r.sairam > 1 ? `${r.sairam} barras não couberam e saíram.` : '1 barra não coube e saiu.', { nome: 'Desfazer', fazer: () => set({ espacos: antes }) });
   },
-  // o mix sorteia a ordem, senão os últimos sabores da lista nunca entrariam em uma caixa de 6
-  completar: () => set({ espacos: completar(get().espacos, disponiveis.map((id) => ({ id, n: Math.random() })).sort((a, b) => a.n - b.n).map((x) => x.id)) }),
+  encher: (id) => { if (saborPor(id)?.disponivel) set({ espacos: encher(get().espacos, id) }); },
+  // o mix sorteia a ordem, senão os últimos sabores da lista nunca entrariam em uma caixa pequena. Com a caixa cheia, sorteia outra inteira
+  completar: () => set({ espacos: completar(get().espacos.includes(null) ? get().espacos : vazia(get().espacos.length as Tamanho), disponiveis.map((id) => ({ id, n: Math.random() })).sort((a, b) => a.n - b.n).map((x) => x.id)) }),
   esvaziar: () => set({ espacos: vazia(get().espacos.length as Tamanho) }),
 }), {
   name: 'jibbo-caixa',
@@ -55,7 +57,7 @@ export const useCaixa = create<Caixa>()(persist((set, get) => ({
   // o que veio do navegador pode ser de uma versão antiga: só entra o que ainda existe
   merge: (salvo, atual) => {
     const e = (salvo as { espacos?: unknown } | undefined)?.espacos;
-    if (!Array.isArray(e) || ![6, 12, 18].includes(e.length)) return atual;
-    return { ...atual, espacos: e.map((id) => (typeof id === 'string' && saborPor(id)?.disponivel ? id : null)) };
+    if (!Array.isArray(e) || !e.length) return atual;
+    return { ...atual, espacos: adaptar(e.map((id) => (typeof id === 'string' && saborPor(id)?.disponivel ? id : null))) };
   },
 }));

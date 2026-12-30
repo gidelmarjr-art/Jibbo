@@ -1,5 +1,7 @@
-/* As regras da caixa, sem tela: o que a loja (caixa.ts) e os testes usam. */
-export const TAMANHOS = [6, 12, 18] as const;
+/* As regras da caixa, sem tela: o que a loja (loja.ts) e os testes usam. */
+/** De 4 a 16 barras. Todos fecham fileiras completas, no computador e no celular. */
+export const TAMANHOS = [4, 6, 8, 12, 16] as const;
+export const MAIOR = TAMANHOS.at(-1)!;
 export type Tamanho = (typeof TAMANHOS)[number];
 /** Um espaço por barra: o id do sabor, ou null quando está vazio. */
 export type Espacos = (string | null)[];
@@ -11,7 +13,7 @@ export const quantos = (e: Espacos, id: string) => e.filter((x) => x === id).len
 /** Coloca `n` barras nos primeiros espaços vazios. Se não couber, a caixa passa para o tamanho seguinte. */
 export function colocar(e: Espacos, id: string, n: number) {
   const total = cheios(e) + n;
-  const tamanho = TAMANHOS.find((t) => t >= e.length && t >= total) ?? 18;
+  const tamanho = TAMANHOS.find((t) => t >= e.length && t >= total) ?? MAIOR;
   const novo = [...e, ...Array<null>(tamanho - e.length).fill(null)];
   let falta = n;
   for (let i = 0; i < novo.length && falta > 0; i++) if (!novo[i]) { novo[i] = id; falta--; }
@@ -30,6 +32,12 @@ export function redimensionar(e: Espacos, t: Tamanho) {
   const barras = e.filter(Boolean);
   return { espacos: Array.from({ length: t }, (_, i) => barras[i] ?? null), sairam: Math.max(0, barras.length - t) };
 }
+
+/** A caixa toda de um sabor só. */
+export const encher = (e: Espacos, id: string): Espacos => e.map(() => id);
+
+/** Uma caixa guardada de outra época (já tivemos 18 lugares) passa para o tamanho de hoje mais perto. */
+export const adaptar = (e: Espacos) => redimensionar(e, TAMANHOS.find((t) => t >= e.length) ?? MAIOR).espacos;
 
 /** Preenche o que falta, sempre com o sabor que tem menos barras na caixa. */
 export function completar(e: Espacos, disponiveis: string[]): Espacos {

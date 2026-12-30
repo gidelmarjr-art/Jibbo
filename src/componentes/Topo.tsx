@@ -26,7 +26,7 @@ export function Topo({ fase }: { fase: Fase }) {
   const [menu, setMenu] = useState(false), [rolou, setRolou] = useState(false), pagina = usePagina((s) => s.pagina);
   const [portas, setPortas] = useState(false), abrindo = fase === 'abrindo';
   useEffect(() => { if (!abrindo) return; const id = setTimeout(() => setPortas(true), PORTAS_MS); return () => clearTimeout(id); }, [abrindo]);
-  const solto = rolou || pagina === 'sabores' || fase === 'espera' || (abrindo && !portas), atual = useSecaoAtual(pagina), espacos = useCaixa((s) => s.espacos), { scrollY } = useScroll(), botao = useRef<HTMLButtonElement>(null);
+  const solto = rolou || pagina !== 'inicio' || fase === 'espera' || (abrindo && !portas), atual = useSecaoAtual(pagina), espacos = useCaixa((s) => s.espacos), { scrollY } = useScroll(), botao = useRef<HTMLButtonElement>(null);
   useMotionValueEvent(scrollY, 'change', (y) => setRolou(y > 24));
   useEffect(() => {
     document.documentElement.classList.toggle('trancado', menu);

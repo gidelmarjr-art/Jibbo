@@ -3,8 +3,7 @@ import { cheios, subtotal } from '../lib/caixa-regras.ts';
 import { CORTE, ENDERECOS, METODOS, type Metodo, diasDeEntrega, metodoAberto } from '../lib/entrega.ts';
 import { useAviso, useCaixa } from '../lib/loja.ts';
 import { link } from '../lib/rota.ts';
-import { real } from '../lib/sabores.ts';
-import { precoDe } from './BoxBuilder.tsx';
+import { precoDe, real } from '../lib/sabores.ts';
 import { Entra, Titulo } from './Entra.tsx';
 
 /** O relógio anda sozinho: às 14h a van do dia seguinte fecha com a página aberta. */
@@ -79,7 +78,7 @@ export function DeliveryPicker() {
 
           </div>
 
-          <Entra className="mt-5">
+          <Entra className="mt-3.5">
             <fieldset>
               <legend className="font-titulo text-[1.5rem] leading-tight font-extrabold">Para onde?</legend>
               <p>Endereços inventados, para você testar sem digitar os seus dados.</p>
@@ -94,7 +93,7 @@ export function DeliveryPicker() {
             </fieldset>
           </Entra>
 
-          <Entra className="mt-5">
+          <Entra className="mt-3.5">
             {n === 0 ? (
               <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-(--rm) bg-painel p-5 md:px-6">
                 <p className="max-w-[36ch] leading-snug">A caixa está vazia. Escolha as barras e volte para fechar o pedido.</p>

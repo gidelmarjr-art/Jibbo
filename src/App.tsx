@@ -2,13 +2,13 @@ import { MotionConfig } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Abertura, type Fase } from './componentes/Abertura.tsx';
 import { Aviso } from './componentes/Aviso.tsx';
-import { BoxBuilder } from './componentes/BoxBuilder.tsx';
 import { Calculadora } from './componentes/Calculadora.tsx';
-import { DeliveryPicker } from './componentes/DeliveryPicker.tsx';
+import { ConviteCaixa } from './componentes/ConviteCaixa.tsx';
 import { Duvidas } from './componentes/Duvidas.tsx';
 import { Favoritos } from './componentes/Favoritos.tsx';
 import { Momentos } from './componentes/Momentos.tsx';
 import { NossaHistoria } from './componentes/NossaHistoria.tsx';
+import { PaginaCaixa } from './componentes/PaginaCaixa.tsx';
 import { PaginaSabores } from './componentes/PaginaSabores.tsx';
 import { Passos } from './componentes/Passos.tsx';
 import { Rodape } from './componentes/Rodape.tsx';
@@ -76,7 +76,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <a {...link('/favoritos')} className="sr-only z-[80] bg-tinta p-4 text-fundo focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para os favoritos</a>
       <Topo fase={fase} />
-      {pagina === 'sabores' ? <main><PaginaSabores /></main> : <main>
+      {pagina === 'sabores' ? <main><PaginaSabores /></main> : pagina === 'caixa' ? <main><PaginaCaixa /></main> : <main>
         <Abertura fase={fase} />
         <Favoritos />
         <Leque />
@@ -84,8 +84,7 @@ export function App() {
         <Momentos />
         <NossaHistoria />
         <Passos />
-        <BoxBuilder />
-        <DeliveryPicker />
+        <ConviteCaixa />
         <Duvidas />
       </main>}
       <Rodape />

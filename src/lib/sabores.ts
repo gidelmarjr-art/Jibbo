@@ -37,9 +37,10 @@ export type Sabor = {
 
 export const sabores = dados.sabores as unknown as Sabor[];
 export const soltoDe = (s: Sabor, i: number) => `/img/${s.soltos?.[i]?.replace('-', '-solto-') ?? `${s.foto}-solto-${i + 1}`}.webp`;
-/** Quantos sabores existem, por extenso: "treze". */
+/** Quantos sabores existem, por extenso: "dezesseis". */
 export const quantosSabores = 'zero um dois três quatro cinco seis sete oito nove dez onze doze treze catorze quinze dezesseis dezessete dezoito dezenove vinte'.split(' ')[sabores.length] ?? String(sabores.length);
 export const QuantosSabores = quantosSabores[0]!.toUpperCase() + quantosSabores.slice(1);
 export const nomeDe = (s: Sabor) => s.nome.join(' ');
 export const saborPor = (id: string | null | undefined) => sabores.find((s) => s.id === id);
+export const precoDe = (id: string) => saborPor(id)?.preco ?? 0;
 export const real = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });

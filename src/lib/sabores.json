@@ -137,6 +137,39 @@
       "ingredientes": "Proteína de ervilha, amêndoa tostada (12%), aveia em flocos, pasta de tâmara, cobertura de leite com café solúvel (2%), caramelo e sal marinho.",
       "alergenos": "Contém amêndoa, aveia, leite e soja. Pode conter amendoim e trigo. Contém cafeína.",
       "preco": 13.9, "proteina": 20, "fibra": 6, "acucar": 4, "carbo": 15, "gordura": 8, "sodio": 95, "kcal": 224, "disponivel": true
+    },
+    {
+      "id": "matcha-mel", "foto": "matcha", "nome": ["Matcha", "Mel"], "em": [3.117, 1.605],
+      "corFundo": "#cfdb86", "migalhas": ["#7d9334", "#f3a72c", "#b1c363", "#fff3cf"],
+      "soltos": ["baunilha-1", "mirtilo-5", "baunilha-5", "mirtilo-4", "baunilha-4", "baunilha-1"],
+      "descricao": "Barra de proteína com favo de mel e crocante de arroz, sob uma capa fina de iogurte com chá matcha.",
+      "resumo": "Chá verde e mel, para começar a manhã.",
+      "capa": "Iogurte com chá matcha", "massa": "Crocante de arroz e favo de mel", "porCima": "Favo que estala", "combina": "Água de coco gelada",
+      "ingredientes": "Proteína de ervilha, aveia em flocos, mel (8%), favo de mel crocante, cobertura de iogurte, crocante de arroz, matcha em pó (2%) e sal marinho.",
+      "alergenos": "Contém aveia e leite. Pode conter amêndoa, amendoim, soja e trigo. Contém cafeína.",
+      "preco": 13.9, "proteina": 20, "fibra": 6, "acucar": 6, "carbo": 17, "gordura": 5, "sodio": 100, "kcal": 205, "disponivel": true
+    },
+    {
+      "id": "caramelo-salgado", "foto": "caramelo", "nome": ["Caramelo", "Salgado"], "em": [4.03, 3.309],
+      "corFundo": "#93d3de", "migalhas": ["#c66d2c", "#331a11", "#f8c98f", "#94431a"],
+      "soltos": ["amendoa-4", "cookie-3", "cookie-4", "amendoa-4", "cookie-6", "morango-3"],
+      "descricao": "Barra de proteína com massa dourada de aveia e gotas de chocolate amargo, sob uma capa de caramelo com flor de sal.",
+      "resumo": "Doce primeiro, salgadinho no fim.",
+      "capa": "Caramelo com flor de sal", "massa": "Massa dourada de aveia", "porCima": "Gotas de chocolate amargo", "combina": "Café expresso",
+      "ingredientes": "Proteína de ervilha, farinha de aveia, pasta de tâmara, caramelo (12%), gotas de chocolate amargo (9%), leite em pó, manteiga, baunilha e flor de sal.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 13.9, "proteina": 20, "fibra": 5, "acucar": 7, "carbo": 17, "gordura": 7, "sodio": 190, "kcal": 221, "disponivel": true
+    },
+    {
+      "id": "cacau-intenso", "foto": "intenso", "nome": ["Cacau", "Intenso"], "em": [2.422, 3.212],
+      "corFundo": "#c3c4cd", "migalhas": ["#22110c", "#c98a4b", "#41241a", "#f0dcb8"],
+      "soltos": ["amendoa-1", "morango-3", "morango-4", "amendoa-2", "cookie-6", "amendoa-5"],
+      "descricao": "Barra de proteína com amêndoa inteira e um fio de caramelo, coberta de chocolate 70% cacau.",
+      "resumo": "O mais amargo e o de menos açúcar.",
+      "capa": "Chocolate 70% cacau", "massa": "Amêndoa inteira e fio de caramelo", "porCima": "Amêndoa picada", "combina": "Chá de hibisco",
+      "ingredientes": "Proteína de ervilha, amêndoa tostada (12%), chocolate 70% cacau (14%), aveia em flocos, pasta de tâmara, cacau em pó, caramelo e sal marinho.",
+      "alergenos": "Contém amêndoa, aveia, leite e soja. Pode conter amendoim e trigo.",
+      "preco": 13.9, "proteina": 20, "fibra": 9, "acucar": 3, "carbo": 13, "gordura": 9, "sodio": 90, "kcal": 231, "disponivel": true
     }
   ]
 }
