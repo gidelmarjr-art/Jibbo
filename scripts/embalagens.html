@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>Embalagens</title>
+<style>
+@font-face{font-family:BS;src:url(../node_modules/@fontsource-variable/big-shoulders/files/big-shoulders-latin-wght-normal.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{height:1424px;display:flex;color:#17213d;font-family:BS;background:transparent;overflow:hidden}
+.e{position:relative;width:388px;height:1424px;-webkit-mask:url(../materiais/embalagem-recortada.png) 0 0/100% 100%;overflow:hidden;background:var(--c);isolation:isolate}
+.brilho,.dobra{position:absolute;inset:0;width:100%;height:100%;z-index:3}.dobra{mix-blend-mode:multiply}
+.m{position:absolute;left:194px;top:452px;width:680px;height:270px;margin:-135px 0 0 -350px;transform:rotate(-90deg);font-weight:900;font-size:286px;line-height:270px;text-align:center;letter-spacing:-.01em}
+.m b{position:absolute;inset:-40px 0;line-height:350px;font-weight:900}.m b:first-child{clip-path:inset(0 50.4% 0 0)}.m b:last-child{clip-path:inset(0 0 0 50.4%);transform:translateY(18px)}
+.n{position:absolute;left:52px;right:52px;top:794px;white-space:nowrap;font-weight:800;font-size:min(69px,calc(284px / var(--l)));line-height:1;text-transform:uppercase}
+.g{position:absolute;left:52px;top:940px;font-weight:700;font-size:34px}
+.f{position:absolute;left:52px;top:1004px;width:440px}
+</style>
+<body></body>
+<script type="module">
+const { sabores } = await (await fetch('../src/lib/sabores.json')).json();
+await document.fonts.load('800 100px BS'); await document.fonts.ready;
+const c = document.createElement('canvas').getContext('2d'); c.font = '800 1000px BS'; c.letterSpacing = '-10px';
+const l = (t) => +(c.measureText(t.toUpperCase()).width / 1000).toFixed(3);
+document.body.style.width = `${sabores.length * 388}px`;
+document.body.innerHTML = sabores.map((s) => `<div class="e" style="--c:${s.corFundo};--l:${Math.max(...s.nome.map(l))}"><div class="m"><b>JIBBO</b><b>JIBBO</b></div><div class="n">${s.nome.join('<br>')}</div><div class="g">${s.proteina} g de proteína</div><img class="f" src="../public/img/${s.foto}-dir.webp"><img class="dobra" src="../materiais/embalagem-dobras.png"></div>`).join('');
+document.title = JSON.stringify({ espaco: l(' '), marca: l('Jibbo'), ...Object.fromEntries(sabores.map((s) => [s.id, s.nome.map(l)])) });
+</script>

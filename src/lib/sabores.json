@@ -1,0 +1,142 @@
+{
+  "sabores": [
+    {
+      "id": "mirtilo-aveia", "foto": "mirtilo", "nome": ["Mirtilo", "Aveia"], "em": [3.034, 2.071],
+      "corFundo": "#bcc3ec", "migalhas": ["#8c83c4", "#2d2a55", "#e2c48f", "#c9c6ea"],
+      "descricao": "Barra de proteína com mirtilo inteiro e aveia tostada, sob uma capa fina de iogurte de mirtilo.",
+      "resumo": "Fruta inteira e aveia, café da manhã em barra.",
+      "capa": "Iogurte de mirtilo", "massa": "Aveia tostada e mirtilo inteiro", "porCima": "Flocos de aveia e mirtilo", "combina": "Café coado",
+      "ingredientes": "Proteína de ervilha, aveia tostada (22%), pasta de tâmara, mirtilo desidratado (10%), cobertura de iogurte, crocante de arroz e sal marinho.",
+      "alergenos": "Contém aveia e leite. Pode conter amêndoa, amendoim, soja e trigo.",
+      "preco": 11.9, "proteina": 20, "fibra": 8, "acucar": 4, "carbo": 16, "gordura": 4, "sodio": 110, "kcal": 196, "disponivel": true
+    },
+    {
+      "id": "morango-cacau", "foto": "morango", "nome": ["Morango", "Cacau"], "em": [3.84, 2.422],
+      "corFundo": "#f2b5c8", "migalhas": ["#e88ea6", "#4a2a20", "#c4303a", "#f7d3dc"],
+      "descricao": "Barra de proteína com morango desidratado e nibs de cacau, sob uma capa fina de iogurte rosa.",
+      "resumo": "Azedinho do morango, amargo do cacau.",
+      "capa": "Iogurte rosa", "massa": "Aveia, morango e nibs de cacau", "porCima": "Pedacinhos de morango", "combina": "Leite gelado",
+      "ingredientes": "Proteína de ervilha, aveia em flocos, pasta de tâmara, morango desidratado (9%), cobertura de iogurte, nibs de cacau (6%), crocante de arroz e sal marinho.",
+      "alergenos": "Contém aveia e leite. Pode conter amêndoa, amendoim, soja e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 6, "acucar": 4, "carbo": 19, "gordura": 4, "sodio": 105, "kcal": 204, "disponivel": true
+    },
+    {
+      "id": "amendoa-tostada", "foto": "amendoa", "nome": ["Amêndoa", "Tostada"], "em": [3.754, 3.204],
+      "corFundo": "#e2bd97", "migalhas": ["#7a4526", "#c98a4b", "#f0dcb8", "#5a2f1b"],
+      "descricao": "Barra de proteína com amêndoa tostada devagar e um fio de caramelo, coberta de chocolate ao leite.",
+      "resumo": "Tostada, crocante, com fio de caramelo.",
+      "capa": "Chocolate ao leite", "massa": "Amêndoa inteira e fio de caramelo", "porCima": "Amêndoa picada", "combina": "Café curto",
+      "ingredientes": "Proteína de ervilha, amêndoa tostada (14%), aveia em flocos, pasta de tâmara, chocolate ao leite, caramelo, cacau em pó e sal marinho.",
+      "alergenos": "Contém amêndoa, aveia, leite e soja. Pode conter amendoim e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 7, "acucar": 5, "carbo": 16, "gordura": 7, "sodio": 95, "kcal": 221, "disponivel": true
+    },
+    {
+      "id": "mel-baunilha", "foto": "baunilha", "nome": ["Mel", "Baunilha"], "em": [1.605, 3.635],
+      "corFundo": "#f3d683", "migalhas": ["#e0a02e", "#f8e6ae", "#b8741a", "#fff3cf"],
+      "descricao": "Barra de proteína com favo de mel e baunilha em fava, coberta de chocolate branco com baunilha.",
+      "resumo": "Doce na medida, com favo que estala.",
+      "capa": "Chocolate branco com baunilha", "massa": "Crocante de arroz e favo de mel", "porCima": "Favo que estala", "combina": "Chá de camomila",
+      "ingredientes": "Proteína de ervilha, aveia em flocos, mel (8%), favo de mel crocante, chocolate branco, crocante de arroz, baunilha em fava e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 5, "acucar": 6, "carbo": 17, "gordura": 6, "sodio": 120, "kcal": 212, "disponivel": true
+    },
+    {
+      "id": "massa-de-cookie", "foto": "cookie", "nome": ["Massa de", "Cookie"], "em": [3.842, 2.63],
+      "corFundo": "#c3d8bf", "migalhas": ["#d9b27c", "#3a2018", "#f3e6cd", "#8a5a34"],
+      "descricao": "Barra de proteína com massa de cookie macia e gotas de chocolate amargo, sob chocolate branco.",
+      "resumo": "Macia, com gotas de chocolate amargo.",
+      "capa": "Chocolate branco", "massa": "Massa de cookie macia", "porCima": "Gotas de chocolate amargo", "combina": "Um copo de leite",
+      "ingredientes": "Proteína de ervilha, farinha de aveia, pasta de tâmara, gotas de chocolate amargo (12%), chocolate branco, manteiga, baunilha e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 5, "acucar": 6, "carbo": 14, "gordura": 8, "sodio": 130, "kcal": 218, "disponivel": false, "substituto": "amendoa-tostada"
+    },
+    {
+      "id": "frutas-vermelhas", "foto": "frutas", "nome": ["Frutas", "Vermelhas"], "em": [2.723, 4.454],
+      "corFundo": "#f3aa9d", "migalhas": ["#bd3d5c", "#7a1a34", "#c4303a", "#f3b3bd"],
+      "soltos": ["morango-1", "mirtilo-1", "morango-5", "mirtilo-2", "mirtilo-3", "morango-2"],
+      "descricao": "Barra de proteína com morango e mirtilo desidratados e aveia, sob uma capa fina de iogurte de frutas vermelhas.",
+      "resumo": "Morango e mirtilo na mesma mordida.",
+      "capa": "Iogurte de frutas vermelhas", "massa": "Aveia, morango e mirtilo", "porCima": "Pedacinhos de morango", "combina": "Suco de laranja",
+      "ingredientes": "Proteína de ervilha, aveia em flocos, pasta de tâmara, morango desidratado (7%), mirtilo desidratado (5%), cobertura de iogurte, cacau em pó, crocante de arroz e sal marinho.",
+      "alergenos": "Contém aveia e leite. Pode conter amêndoa, amendoim, soja e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 8, "acucar": 5, "carbo": 17, "gordura": 4, "sodio": 100, "kcal": 200, "disponivel": true
+    },
+    {
+      "id": "menta-cacau", "foto": "menta", "nome": ["Menta", "Cacau"], "em": [2.66, 2.422],
+      "corFundo": "#a9dccb", "migalhas": ["#8fd0bb", "#331a11", "#e4f7f0", "#54301f"],
+      "soltos": ["cookie-3", "morango-6", "cookie-4", "morango-4", "morango-3", "cookie-6"],
+      "descricao": "Barra de proteína com massa de cacau e gotas de chocolate amargo, sob uma capa fina de iogurte de menta.",
+      "resumo": "Refrescante, com cacau de verdade.",
+      "capa": "Iogurte de menta", "massa": "Massa macia de cacau", "porCima": "Gotas de chocolate amargo", "combina": "Café gelado",
+      "ingredientes": "Proteína de ervilha, farinha de aveia, pasta de tâmara, gotas de chocolate amargo (10%), cobertura de iogurte, cacau em pó, óleo natural de hortelã-pimenta e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 7, "acucar": 5, "carbo": 15, "gordura": 6, "sodio": 115, "kcal": 208, "disponivel": true
+    },
+    {
+      "id": "brigadeiro-amargo", "foto": "brigadeiro", "nome": ["Brigadeiro", "Amargo"], "em": [4.28, 3.236],
+      "corFundo": "#d9b5a5", "migalhas": ["#371a0f", "#60341f", "#170a05", "#a67c62"],
+      "soltos": ["cookie-6", "cookie-4", "morango-3", "morango-4", "cookie-3", "morango-6"],
+      "descricao": "Barra de proteína com massa cremosa de cacau e pedaços de chocolate amargo, coberta de chocolate.",
+      "resumo": "Cacau em dobro, pouco açúcar.",
+      "capa": "Chocolate amargo", "massa": "Massa cremosa de cacau", "porCima": "Pedaços de chocolate", "combina": "Café sem açúcar",
+      "ingredientes": "Proteína de ervilha, farinha de aveia, pasta de tâmara, chocolate amargo (18%), cacau em pó (6%), leite em pó, manteiga e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 8, "acucar": 5, "carbo": 14, "gordura": 7, "sodio": 120, "kcal": 215, "disponivel": true
+    },
+    {
+      "id": "doce-de-leite", "foto": "doce", "nome": ["Doce de", "Leite"], "em": [3.018, 1.865],
+      "corFundo": "#f3e0c0", "migalhas": ["#b0692f", "#d3924f", "#f3a72c", "#f7dcb0"],
+      "soltos": ["amendoa-4", "baunilha-2", "baunilha-6", "baunilha-5", "baunilha-4", "amendoa-4"],
+      "descricao": "Barra de proteína com crocante de arroz e favo caramelizado, sob uma capa de doce de leite.",
+      "resumo": "Cremosa, com casquinha caramelizada.",
+      "capa": "Doce de leite", "massa": "Crocante de arroz e favo caramelizado", "porCima": "Favo caramelizado", "combina": "Café com leite",
+      "ingredientes": "Proteína de ervilha, crocante de arroz, aveia em flocos, doce de leite (12%), favo caramelizado, manteiga, baunilha em fava e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 13.9, "proteina": 20, "fibra": 5, "acucar": 7, "carbo": 18, "gordura": 5, "sodio": 140, "kcal": 207, "disponivel": true
+    },
+    {
+      "id": "morango-baunilha", "foto": "creme", "nome": ["Morango", "Baunilha"], "em": [3.84, 3.635],
+      "corFundo": "#cfe2ec", "migalhas": ["#f6ecdb", "#c4303a", "#e2d2b8", "#b0824c"],
+      "soltos": ["morango-2", "baunilha-2", "baunilha-3", "morango-5", "baunilha-6", "morango-1"],
+      "descricao": "Barra de proteína com morango desidratado e aveia dourada, sob uma capa fina de iogurte com baunilha.",
+      "resumo": "Leve, com gosto de café da manhã.",
+      "capa": "Iogurte com baunilha", "massa": "Aveia dourada e morango", "porCima": "Pedacinhos de morango", "combina": "Vitamina de banana",
+      "ingredientes": "Proteína de ervilha, aveia tostada, pasta de tâmara, morango desidratado (9%), cobertura de iogurte, crocante de arroz, baunilha em fava e sal marinho.",
+      "alergenos": "Contém aveia e leite. Pode conter amêndoa, amendoim, soja e trigo.",
+      "preco": 12.9, "proteina": 20, "fibra": 6, "acucar": 5, "carbo": 18, "gordura": 4, "sodio": 110, "kcal": 200, "disponivel": true
+    },
+    {
+      "id": "pao-de-mel", "foto": "paodemel", "nome": ["Pão de", "Mel"], "em": [2.543, 1.605],
+      "corFundo": "#f3ab66", "migalhas": ["#371a0f", "#d9851c", "#f3a72c", "#a56d3f"],
+      "soltos": ["baunilha-1", "cookie-6", "amendoa-3", "baunilha-5", "baunilha-4", "morango-4"],
+      "descricao": "Barra de proteína com mel, canela e cravo, coberta de chocolate com favo por cima.",
+      "resumo": "Especiarias, mel e chocolate.",
+      "capa": "Chocolate meio amargo", "massa": "Crocante de arroz, mel, canela e cravo", "porCima": "Favo de mel", "combina": "Chá preto",
+      "ingredientes": "Proteína de ervilha, aveia em flocos, mel (9%), chocolate meio amargo, favo de mel crocante, crocante de arroz, canela, cravo e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 13.9, "proteina": 20, "fibra": 6, "acucar": 7, "carbo": 17, "gordura": 6, "sodio": 125, "kcal": 214, "disponivel": true
+    },
+    {
+      "id": "mirtilo-cacau", "foto": "violeta", "nome": ["Mirtilo", "Cacau"], "em": [3.034, 2.422],
+      "corFundo": "#c9b6e2", "migalhas": ["#371a0f", "#6f58ad", "#2d2a55", "#e2c48f"],
+      "soltos": ["mirtilo-1", "cookie-3", "mirtilo-3", "mirtilo-2", "mirtilo-5", "morango-3"],
+      "descricao": "Barra de proteína com mirtilo inteiro e aveia tostada, coberta de chocolate amargo.",
+      "resumo": "Fruta suculenta, chocolate por fora.",
+      "capa": "Chocolate amargo", "massa": "Aveia tostada e mirtilo inteiro", "porCima": "Flocos de aveia e mirtilo", "combina": "Café coado",
+      "ingredientes": "Proteína de ervilha, aveia tostada, pasta de tâmara, mirtilo desidratado (10%), chocolate amargo (12%), crocante de arroz e sal marinho.",
+      "alergenos": "Contém aveia, leite e soja. Pode conter amêndoa, amendoim e trigo.",
+      "preco": 13.9, "proteina": 20, "fibra": 8, "acucar": 5, "carbo": 16, "gordura": 6, "sodio": 100, "kcal": 214, "disponivel": true
+    },
+    {
+      "id": "cafe-amendoa", "foto": "cafe", "nome": ["Café", "Amêndoa"], "em": [1.797, 3.754],
+      "corFundo": "#dccdb8", "migalhas": ["#94602f", "#4a2a14", "#f0dcb8", "#c18e57"],
+      "soltos": ["amendoa-2", "amendoa-6", "morango-4", "amendoa-5", "amendoa-1", "amendoa-3"],
+      "descricao": "Barra de proteína com amêndoa tostada e um fio de caramelo, sob uma capa de café com leite.",
+      "resumo": "Café da manhã e lanche, tudo junto.",
+      "capa": "Café com leite", "massa": "Amêndoa inteira e fio de caramelo", "porCima": "Amêndoa picada", "combina": "Uma banana",
+      "ingredientes": "Proteína de ervilha, amêndoa tostada (12%), aveia em flocos, pasta de tâmara, cobertura de leite com café solúvel (2%), caramelo e sal marinho.",
+      "alergenos": "Contém amêndoa, aveia, leite e soja. Pode conter amendoim e trigo. Contém cafeína.",
+      "preco": 13.9, "proteina": 20, "fibra": 6, "acucar": 4, "carbo": 15, "gordura": 8, "sodio": 95, "kcal": 224, "disponivel": true
+    }
+  ]
+}
