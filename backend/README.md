@@ -44,4 +44,4 @@ Sem um servidor de e-mail, nada é enviado: o e-mail fica `simulado` e dá para 
 
 ## Testes
 
-São 99, das regras e das rotas. Eles usam um PostgreSQL de verdade, em um banco separado, que é criado e limpo por eles.
+São 101, das regras e das rotas. Eles usam um PostgreSQL de verdade, em um banco separado, que é criado e limpo por eles.

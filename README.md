@@ -155,7 +155,7 @@ Cada parte tem o próprio README, com os detalhes: [frontend](frontend/README.md
 - **Conversa entre as partes:** o navegador só fala com o site, que repassa os pedidos ao servidor. Assim, o acesso do painel fica em um cookie que os scripts da página não leem.
 - **Banco fechado:** nenhuma tabela fica aberta para a API pública do Supabase, e um teste avisa se alguma escapar.
 - **Dado pessoal com prazo:** nome, contato, CPF e endereço são apagados 90 dias depois de um cancelamento e 5 anos depois de uma entrega.
-- **Testes:** são 99 no servidor, contra um PostgreSQL de verdade, e 31 no site.
+- **Testes:** são 101 no servidor, contra um PostgreSQL de verdade, e 31 no site.
 - **Acessibilidade:** quem prefere menos movimento no aparelho vê o site direto, sem a abertura e com o mesmo conteúdo. O site também funciona pelo teclado.
 
 ## Uso do código

@@ -20,6 +20,18 @@ def test_producao_nao_sobe_com_valor_de_teste(troca):
     assert "uma-senha-comprida" not in str(erro.value)
 
 
+def test_quebra_de_linha_colada_no_fim_nao_atrapalha():
+    c = Config(**CERTO | {"database_url": "postgresql://a:b@banco.example:6543/postgres\n", "site_url": " https://jibbo.example\n"})
+    assert (c.banco.database, c.site_url) == ("postgres", "https://jibbo.example")
+
+
+def test_senha_do_banco_com_arroba_e_avisada_sem_aparecer():
+    with pytest.raises(ValidationError, match="%40") as erro:
+        Config(**CERTO | {"database_url": "postgresql://a:metade@outra9876@banco.example:6543/postgres"})
+    assert "outra9876" not in str(erro.value)
+    assert Config(**CERTO | {"database_url": "postgresql://a:metade%40outra@banco.example:6543/postgres"}).banco.password == "metade@outra"
+
+
 def test_nenhuma_tabela_fica_aberta_na_api_publica_do_supabase():
     with Sessao() as banco:
         assert banco.scalars(text("SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' AND NOT relrowsecurity")).all() == []

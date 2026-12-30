@@ -14,7 +14,8 @@ NA_VERCEL = bool(os.getenv("VERCEL"))
 
 class Config(BaseSettings):
     # hide_input_in_errors: um erro de configuração não pode levar senha para o registro
-    model_config = SettingsConfigDict(env_file=Path(__file__).parents[1] / ".env", extra="ignore", populate_by_name=True, hide_input_in_errors=True)
+    # str_strip_whitespace: colar um valor no painel da hospedagem costuma trazer uma quebra de linha no fim
+    model_config = SettingsConfigDict(env_file=Path(__file__).parents[1] / ".env", extra="ignore", populate_by_name=True, hide_input_in_errors=True, str_strip_whitespace=True)
 
     # na Vercel é sempre produção: esquecer a variável não abre o painel com a senha de teste
     ambiente: Literal["local", "producao"] = "producao" if NA_VERCEL else "local"
@@ -54,6 +55,8 @@ class Config(BaseSettings):
                 raise ValueError("Em produção, defina SITE_URL com o endereço https do site.")
             if NA_VERCEL and len(self.cron_secret) < 16:
                 raise ValueError("Na Vercel, defina CRON_SECRET (16 caracteres ou mais): é a senha do agendador, que vence Pix e manda e-mail.")
+            if "@" in (self.banco.host or ""):  # o fim da senha viraria nome de servidor e apareceria no registro
+                raise ValueError("A senha do banco, em DATABASE_URL, tem um @. Use uma só com letras e números, ou escreva %40 no lugar dele.")
             if self.banco.host in ("localhost", "127.0.0.1"):
                 raise ValueError("Em produção, ligue um banco: DATABASE_URL ou POSTGRES_URL.")
         return self
