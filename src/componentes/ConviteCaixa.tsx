@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { TAMANHOS, type Tamanho, cheios, completar, vazia } from '../lib/caixa-regras.ts';
+import { ORDEM as CORES, TAMANHOS, type Tamanho, cheios, completar, vazia } from '../lib/caixa-regras.ts';
 import { useCaixa } from '../lib/loja.ts';
 import { ir, link } from '../lib/rota.ts';
 import { sabores } from '../lib/sabores.ts';
@@ -16,7 +16,7 @@ const BOM_SABER = [
   ['Pediu até as 14h, sai amanhã', 'Na van da manhã. Depois disso, com o entregador da noite.'],
 ] as const;
 /** Um sabor diferente em cada lugar, alternando as cores da lista. */
-const ORDEM = [0, 6, 3, 11, 14, 8, 1, 5, 9, 12, 2, 13, 7, 10, 15, 4].map((i) => sabores[i]?.id).filter((x): x is string => Boolean(x));
+const ORDEM = CORES.map((i) => sabores[i]?.id).filter((x): x is string => Boolean(x));
 
 /** Na página inicial, o convite: a caixa de exemplo muda de tamanho na hora. Quem já tem barras vê a própria caixa. */
 export function ConviteCaixa() {

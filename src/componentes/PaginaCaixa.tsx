@@ -1,14 +1,16 @@
 import { type CSSProperties, type Ref, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { type Espacos, MAIOR, TAMANHOS, cheios, quantos, subtotal } from '../lib/caixa-regras.ts';
+import { useCarrinho } from '../lib/compra.ts';
 import { useAviso, useCaixa } from '../lib/loja.ts';
-import { link, semMovimento, usePagina } from '../lib/rota.ts';
+import { MAX_CAIXAS } from '../lib/pedido.ts';
+import { ir, semMovimento, usePagina } from '../lib/rota.ts';
 import { type Sabor, nomeDe, precoDe, real, saborPor, sabores } from '../lib/sabores.ts';
 import { revoada } from '../lib/voo.ts';
 import { Bandeja } from './Bandeja.tsx';
-import { DeliveryPicker } from './DeliveryPicker.tsx';
 import { Entra, Titulo } from './Entra.tsx';
 import { Marca } from './Marca.tsx';
 import { Seta } from './SeletorSabores.tsx';
+import { Fora, Partida } from './Tampa.tsx';
 
 export const PARA: Record<number, string> = { 4: 'Para conhecer', 6: 'De segunda a sábado', 8: 'Para dividir com alguém', 12: 'Três semanas de treino', 16: 'Um mês de treino' };
 
@@ -23,18 +25,6 @@ function Dentro({ s, n, cheia }: { s?: Sabor; n: number; cheia: boolean }) {
     </div>
   );
 }
-/** O lado de fora: da cor do sabor quando a caixa é toda dele, azul quando é um mix. */
-function Fora({ espacos }: { espacos: Espacos }) {
-  const tipos = sabores.filter((s) => espacos.includes(s.id)).sort((a, b) => quantos(espacos, b.id) - quantos(espacos, a.id)), s = tipos[0], unico = tipos.length === 1;
-  return s && (
-    <div className="tampa" style={{ background: unico ? s.corFundo : 'var(--color-azul)', color: unico ? 'var(--color-tinta)' : 'var(--color-fundo)' }}>
-      <Partida a={s} b={tipos[1] ?? s} />
-      <div className="tampa-texto"><Marca className="tampa-marca" /><p className="leading-tight font-bold">{espacos.length} barras<br />{unico ? nomeDe(s) : `${tipos.length} sabores`}</p></div>
-    </div>
-  );
-}
-const Partida = ({ a, b }: { a: Sabor; b: Sabor }) => <div className="tampa-foto" aria-hidden><img src={`/img/${a.foto}-splash.webp`} alt="" /><img src={`/img/${a.foto}-esq.webp`} alt="" /><img src={`/img/${b.foto}-dir.webp`} alt="" /></div>;
-
 /** Um sabor para escolher: tocar na barra coloca. Na tela larga ele é um lugar da fileira; no celular é um cartão, e o cartão inteiro é o botão. */
 function Lugar({ s, q, um, total, por, tirar, olhar }: { s: Sabor; q: number; um: boolean; total: number; por: (s: Sabor) => void; tirar: (id: string) => void; olhar: (id: string) => void }) {
   const barra = useRef<HTMLButtonElement>(null), nome = nomeDe(s), conta = q > 0 && !um, b = 'grid shrink-0 place-items-center rounded-full text-lg leading-none font-bold transition-colors hover:bg-tinta hover:text-fundo';
@@ -89,7 +79,7 @@ export function PaginaCaixa() {
   }, []);
   const verCaixa = () => lugares.current?.closest('.bandeja-lugar')?.scrollIntoView({ block: 'center', behavior: semMovimento() ? 'instant' : 'smooth' });
 
-  // "Fechar" dá lugar a "Escolher a entrega", e "Abrir" faz o contrário: o foco vai junto
+  // "Fechar" dá lugar a "Pôr no carrinho", e "Abrir" faz o contrário: o foco vai junto
   const mudou = useRef(false);
   useEffect(() => { if (mudou.current) document.querySelectorAll<HTMLElement>('[data-passo]').forEach((e) => { if (e.offsetParent) e.focus({ preventScroll: true }); }); mudou.current = false; }, [fechada]);
 
@@ -111,6 +101,12 @@ export function PaginaCaixa() {
     verCaixa(); setTimeout(dobrar, semMovimento() ? 0 : 650);
   };
 
+  // primeiro a troca de página, depois a bancada vazia: assim as barras não saem voando da caixa
+  const levar = () => {
+    if (!useCarrinho.getState().por(espacos)) return avisar(`Já são ${MAX_CAIXAS} caixas iguais a esta, o máximo de um pedido.`);
+    ir('/carrinho'); esvaziar();
+  };
+
   const conta = (botao: string) => (
     <div className="flex items-center justify-between gap-x-3 gap-y-3 sm:gap-x-6">
       <div className="min-w-0">
@@ -118,7 +114,7 @@ export function PaginaCaixa() {
         <p className="numero mt-1 leading-tight max-sm:text-[0.9375rem]">{cheia ? `${espacos.reduce((g, id) => g + (saborPor(id)?.proteina ?? 0), 0)} g de proteína` : falta > 1 ? `Faltam ${falta} barras` : 'Falta 1 barra'}</p>
       </div>
       {fechada
-        ? <a {...link('/entrega')} data-passo className={`botao whitespace-nowrap max-sm:px-5! max-sm:[&>svg]:hidden ${botao}`}>Escolher a entrega <Seta para="dir" /></a>
+        ? <button type="button" data-passo className={`botao whitespace-nowrap max-sm:px-5! max-sm:[&>svg]:hidden ${botao}`} onClick={levar}>Pôr no carrinho <Seta para="dir" /></button>
         : <button type="button" data-passo className={`botao whitespace-nowrap max-sm:px-5! ${botao}`} disabled={!cheia} onClick={() => fechar(true)}>Fechar a caixa</button>}
     </div>
   );
@@ -168,7 +164,6 @@ export function PaginaCaixa() {
           <div className="barra-conta">{conta('botao-branco')}</div>
         </div>
       </section>
-      <DeliveryPicker />
     </>
   );
 }

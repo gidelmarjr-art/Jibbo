@@ -5,7 +5,7 @@ import { link } from '../lib/rota.ts';
 import { nomeDe, real, sabores } from '../lib/sabores.ts';
 import { Seta } from './SeletorSabores.tsx';
 
-const SITE = [['Favoritos', '/favoritos'], ['Rótulo', '/nutricao'], ['Quanta proteína', '/calculadora'], ['Nossa história', '/nossa-historia'], ['Minha caixa', '/minha-caixa'], ['Entrega', '/entrega'], ['Dúvidas', '/duvidas']] as const;
+const SITE = [['Favoritos', '/favoritos'], ['Rótulo', '/nutricao'], ['Quanta proteína', '/calculadora'], ['Nossa história', '/nossa-historia'], ['Minha caixa', '/minha-caixa'], ['Carrinho', '/carrinho'], ['Entrega', '/entrega'], ['Dúvidas', '/duvidas']] as const;
 
 /** A página termina ao contrário de como abriu: as duas metades da marca se juntam. */
 export function Rodape() {

@@ -5,16 +5,16 @@ import { nomeDe, quantosSabores, saborPor, sabores } from './sabores.ts';
 import { useVitrine } from './loja.ts';
 import { guardarLugares, limparVoo, pousar } from './voo.ts';
 
-/* Três páginas. A inicial tem endereço para cada parte: /favoritos, /sabor/:id, /calculadora, /momentos, /nossa-historia e /duvidas.
+/* A inicial tem endereço para cada parte: /favoritos, /sabor/:id, /calculadora, /momentos, /nossa-historia e /duvidas.
    A de sabores fica em /sabores, com /sabores/:id para uma barra e /nutricao (ou /nutricao/:id) para o rótulo.
-   A de fazer a caixa fica em /minha-caixa, com /entrega para o fim do pedido. */
-const SECOES = ['favoritos', 'nutricao', 'calculadora', 'momentos', 'nossa-historia', 'entrega', 'duvidas'] as const;
+   A de fazer a caixa fica em /minha-caixa. A compra tem /carrinho, /entrega (com /como-chega embaixo), /pagamento e /pedido. */
+const SECOES = ['favoritos', 'nutricao', 'calculadora', 'momentos', 'nossa-historia', 'como-chega', 'duvidas'] as const;
 const BASE = `Jibbo | Barra de proteína em ${quantosSabores} sabores`;
 export const semMovimento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-type Pagina = 'inicio' | 'sabores' | 'caixa';
-const PAGINAS = new Map<string, Pagina>([['sabores', 'sabores'], ['nutricao', 'sabores'], ['minha-caixa', 'caixa'], ['entrega', 'caixa']]);
-const TITULOS = new Map([['sabores', `Os ${quantosSabores} sabores | Jibbo`], ['nutricao', 'Rótulo | Jibbo'], ['minha-caixa', 'Faça a sua caixa | Jibbo'], ['entrega', 'Entrega | Jibbo']]);
+type Pagina = 'inicio' | 'sabores' | 'caixa' | 'carrinho' | 'entrega' | 'pagamento' | 'pedido';
+const PAGINAS = new Map<string, Pagina>([['sabores', 'sabores'], ['nutricao', 'sabores'], ['minha-caixa', 'caixa'], ['carrinho', 'carrinho'], ['entrega', 'entrega'], ['como-chega', 'entrega'], ['pagamento', 'pagamento'], ['pedido', 'pedido']]);
+const TITULOS = new Map([['sabores', `Os ${quantosSabores} sabores | Jibbo`], ['nutricao', 'Rótulo | Jibbo'], ['minha-caixa', 'Faça a sua caixa | Jibbo'], ['carrinho', 'Carrinho | Jibbo'], ['entrega', 'Entrega | Jibbo'], ['como-chega', 'Como a caixa chega | Jibbo'], ['pagamento', 'Pagamento | Jibbo'], ['pedido', 'Seu pedido | Jibbo']]);
 const paginaDe = (caminho: string): Pagina => PAGINAS.get(caminho.split('/')[1]!) ?? 'inicio';
 /** A página de agora, e se as barras ainda estão voando de uma para a outra. */
 export const usePagina = create<{ pagina: Pagina; voando: boolean }>()(() => ({ pagina: paginaDe(location.pathname), voando: /^\/sabores/.test(location.pathname) && !semMovimento() }));
@@ -49,7 +49,7 @@ async function assentar(montar: boolean, partida = new Map() as ReturnType<typeo
   limparVoo();
 }
 function trocarPagina(caminho: string, posicionar: () => void) {
-  const pagina = paginaDe(caminho), voa = !semMovimento() && !/^\/(nutricao|entrega)/.test(caminho), partida = voa ? guardarLugares() : new Map();
+  const pagina = paginaDe(caminho), voa = !semMovimento() && !/^\/(nutricao|carrinho|entrega|como-chega|pagamento|pedido)/.test(caminho), partida = voa ? guardarLugares() : new Map();
   limparVoo();
   // o sabor muda antes da página: as colunas já nascem no tamanho certo, e as barras sabem onde pousar
   useVitrine.getState().ir(caminho.split('/')[2] ?? '');

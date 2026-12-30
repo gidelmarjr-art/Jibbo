@@ -3,15 +3,15 @@ import { link } from '../lib/rota.ts';
 import { Entra, Titulo } from './Entra.tsx';
 
 const DUVIDAS = [
-  ['Quanto tempo a barra dura?', 'Três meses fechada, em lugar seco e fresco. Depois de aberta, coma no mesmo dia.'],
-  ['Precisa de geladeira?', 'Não. Em dias muito quentes, dez minutos de geladeira devolvem o estalo da capa.'],
+  ['Como guardo as barras?', 'Em lugar seco e fresco, por até três meses, sem geladeira. Depois de aberta, coma no mesmo dia.'],
   ['De onde vem a proteína?', 'De ervilha. São 20 g em cada barra de 60 g, em todos os sabores.'],
   ['Tem opção sem leite ou vegana?', 'Ainda não. Todas levam leite, e a Mel Baunilha e a Pão de Mel levam mel. A lista completa de cada sabor fica no rótulo, aqui na página.'],
   ['Quem tem doença celíaca pode comer?', 'Não é indicado. Todas levam aveia e podem conter trigo, porque dividem a mesma bancada.'],
   ['Quantas posso comer por dia?', 'Pense nela como lanche: uma, às vezes duas. A barra completa o dia, mas não substitui uma refeição.'],
   ['Posso misturar sabores?', 'Pode, e também pode repetir. A caixa leva 4, 6, 8, 12 ou 16 barras: uma de cada, várias iguais ou toda de um sabor só.'],
-  ['Até que horas peço para receber amanhã?', 'Até as 14h, com a van da manhã. Depois disso, o entregador da noite ainda atende.'],
-  ['Vocês entregam aos domingos?', 'Não. No domingo, no Natal e no Ano-Novo o forno descansa. A entrega volta no dia seguinte.'],
+  ['Até que horas peço para receber amanhã?', 'Até as 14h, com a van da manhã. Depois disso, o entregador da noite ainda atende. No domingo, no Natal e no Ano-Novo o forno descansa e a entrega volta no dia seguinte.'],
+  ['Entregam fora de São Paulo?', 'Sim, no Brasil todo, com transportadora. Escreva o CEP no carrinho para ver o preço e o prazo.'],
+  ['Como posso pagar?', 'Com Pix, com cartão em até 3 vezes sem juros ou, onde a nossa van chega, na entrega: maquininha ou dinheiro.'],
   ['E se um sabor acabar?', 'Ele aparece como esgotado, com a sugestão do sabor mais parecido para pôr no lugar.'],
 ] as const;
 

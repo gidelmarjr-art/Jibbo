@@ -11,6 +11,7 @@ import { NossaHistoria } from './componentes/NossaHistoria.tsx';
 import { PaginaCaixa } from './componentes/PaginaCaixa.tsx';
 import { PaginaSabores } from './componentes/PaginaSabores.tsx';
 import { Passos } from './componentes/Passos.tsx';
+import { PaginaCompra } from './componentes/pedido/PaginaCompra.tsx';
 import { Rodape } from './componentes/Rodape.tsx';
 import { Leque } from './componentes/Leque.tsx';
 import { Topo } from './componentes/Topo.tsx';
@@ -76,7 +77,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <a {...link('/favoritos')} className="sr-only z-[80] bg-tinta p-4 text-fundo focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para os favoritos</a>
       <Topo fase={fase} />
-      {pagina === 'sabores' ? <main><PaginaSabores /></main> : pagina === 'caixa' ? <main><PaginaCaixa /></main> : <main>
+      {pagina === 'sabores' ? <main><PaginaSabores /></main> : pagina === 'caixa' ? <main><PaginaCaixa /></main> : pagina !== 'inicio' ? <main><PaginaCompra etapa={pagina} /></main> : <main>
         <Abertura fase={fase} />
         <Favoritos />
         <Leque />

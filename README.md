@@ -33,9 +33,40 @@ Ao voltar pelo navegador, as barras refazem o leque no mesmo ponto da página.
 | Parte | Endereço | O que faz |
 | --- | --- | --- |
 | Faça a sua caixa | `/minha-caixa` | Caixas de 4, 6, 8, 12 ou 16 barras. As 16 embalagens ficam em pé embaixo; ao toque, a barra voa e deita no espaço dela. No celular e no tablet cada sabor é um cartão, e uma miniatura da caixa fica presa embaixo da tela. Tocar em uma barra da caixa tira. Dá para encher uma a uma, com um sabor só ou com um mix sorteado. A tampa mostra a barra escolhida e fecha quando a caixa está cheia. |
-| Entrega | `/entrega` | Dia, horário e endereço, com a regra das 14h, e o caminho da caixa até a porta. |
 
-A caixa fica guardada no navegador. Uma caixa guardada de 18, de quando esse tamanho existia, passa para 16.
+A caixa fechada vai para o carrinho, e a bancada fica livre para outra. A caixa fica guardada no navegador. Uma caixa guardada de 18, de quando esse tamanho existia, passa para 16.
+
+## A compra
+
+| Parte | Endereço | O que faz |
+| --- | --- | --- |
+| Carrinho | `/carrinho` | As caixas fechadas, com quantidade, trocar as barras, tirar e desfazer. Cupom, consulta de frete pelo CEP e o resumo com o total. Vazio, mostra três caixas prontas. |
+| Entrega | `/entrega` | Nome, CPF, e-mail e celular. Endereço completo, com a rua preenchida pelo CEP. Endereços guardados, dia, horário e recado. |
+| Como a caixa chega | `/como-chega` | Logo abaixo da entrega: os horários da van e o que muda fora da Grande São Paulo. |
+| Pagamento | `/pagamento` | Pix, cartão em até 3 vezes ou, onde a van chega, na entrega (maquininha ou dinheiro com troco). |
+| Pedido | `/pedido` | O número, o QR code e o código do Pix com o tempo que falta, o caminho da caixa e tudo que foi escolhido. |
+
+Quem abre o pagamento sem carrinho ou sem endereço volta para o que ficou faltando.
+
+**O que fica no navegador:** o carrinho. Nome, e-mail, celular e endereço somem quando a aba fecha, a não ser que a pessoa marque "Guardar os meus dados neste aparelho". O CPF e o cartão nunca são gravados.
+
+**O que sai do navegador:** só o CEP, para o [ViaCEP](https://viacep.com.br), que devolve a rua. Se ele não responder, a pessoa escreve o endereço à mão.
+
+### Para testar
+
+- "Preencher com um exemplo", na entrega, põe dados inventados.
+- Cartão aprovado: `4242 4242 4242 4242`. Cartão recusado: `4000 0000 0000 0002`. Só cartões de teste passam: um cartão comum é barrado na tela.
+- Cupons: `JIBBO10` (10% nas barras) e `ENTREGA0` (entrega grátis).
+- No Pix, "Simular o pagamento" faz o papel do banco.
+
+### O que falta para vender de verdade
+
+O pagamento é uma demonstração: nenhum pedido é enviado e nada é cobrado. Antes de abrir a loja, é preciso:
+
+1. Um servidor que receba o pedido e refaça as contas (preço, cupom e frete). O que chega do navegador pode ter sido alterado.
+2. Um meio de pagamento, como Mercado Pago, Pagar.me ou Stripe. O cartão vai direto do navegador para ele, nunca para o nosso código, e é ele que avisa quando o Pix cai.
+3. O preço de frete da transportadora de verdade.
+4. A política de privacidade, já que o site passa a receber CPF e endereço.
 
 ## Como rodar
 
@@ -50,7 +81,7 @@ O site abre em http://localhost:5190.
 | --- | --- |
 | `npm run build` | Confere os tipos e gera a versão final em `dist/` |
 | `npm run preview` | Mostra a versão final em http://localhost:5191 |
-| `npm run testes` | Testa as regras da caixa, da entrega e da conta de proteína |
+| `npm run testes` | Testa as regras da caixa, da entrega, do carrinho, do endereço, do pagamento e da conta de proteína |
 | `npm run fotos` | Recorta as fotos de `materiais/fotos` e grava em `public/img`. Com um nome no fim (`npm run fotos -- hero-`), refaz só essas |
 | `npm run embalagens` | Refaz as embalagens de todos os sabores (precisa do Chrome instalado) |
 
@@ -62,11 +93,18 @@ src/
     sabores.json      sabores, preços, ingredientes e cores
     caixa-regras.ts   regras da caixa (encher, trocar, mudar de tamanho)
     proteina.ts       conta de proteína por dia e valores de referência do rótulo
-    entrega.ts        dias, horários, preços de entrega e endereços
+    entrega.ts        dias, horários e preços da van
+    pedido.ts         carrinho, cupons, frete por CEP e total
+    formulario.ts     máscaras e conferência dos campos (CPF, celular, CEP, endereço)
+    pagamento.ts      cartão, parcelas e código do Pix
+    qr.ts             desenho do QR code
+    cep.ts            busca da rua pelo CEP
     loja.ts           estado da caixa, guardado no navegador
-    rota.ts           endereços e troca entre as três páginas
+    compra.ts         estado do carrinho, dos dados e do último pedido
+    rota.ts           endereços e troca entre as páginas
     voo.ts            o voo das barras: entre o leque, as colunas e a fileira, e da fileira para a caixa
   componentes/        uma parte da página por arquivo
+    pedido/           carrinho, entrega, pagamento e pedido feito
   App.tsx             a ordem da página e o tempo da abertura
   estilos.css         cores, letras, a primeira tela e os favoritos
 materiais/fotos/      fotos originais, antes do recorte
@@ -89,6 +127,9 @@ scripts/              recorte das fotos e desenho das embalagens
 - **Mudar quanto a barra espera antes de abrir:** `ESPERA`, em `src/componentes/Favoritos.tsx`.
 - **Trocar as fotos em volta do nome:** a lista `RECORTES`, em `scripts/fotos.mjs`, diz de qual foto sai cada recorte.
 - **Mudar o horário de corte ou os feriados:** edite `src/lib/entrega.ts`.
+- **Mudar o frete, os prazos ou os cupons:** `REGIOES` e `CUPONS`, em `src/lib/pedido.ts`. A van fica em `METODOS`, no `entrega.ts`.
+- **Mudar as parcelas:** `PARCELAS`, em `src/lib/pagamento.ts` (até quantas vezes e a menor parcela).
+- **Mudar o tempo do Pix:** `PIX_MINUTOS`, no mesmo arquivo. A chave da loja vai em `PIX`; só preencha quando houver quem confirme o pagamento.
 
 ## Regras que o site segue
 
@@ -103,7 +144,8 @@ Tudo abaixo é exemplo:
 
 - preços, valores nutricionais, ingredientes, alérgenos e a composição de cada barra (capa, massa, cobertura e com o que vai bem);
 - a história, os nomes Lia e Caio e a assinatura;
-- endereços, prazos e preços de entrega;
+- prazos e preços de entrega, cupons e parcelas;
+- o pagamento, que é de demonstração (veja "O que falta para vender de verdade");
 - as etapas da fornada e o funcionamento do forno;
 - respostas das dúvidas, como validade e conservação;
 - as fotos, que foram geradas por inteligência artificial (as de oito sabores são as mesmas fotos com outras cores).

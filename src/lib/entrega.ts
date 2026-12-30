@@ -11,13 +11,6 @@ export const METODOS = [
 ] as const;
 export type Metodo = (typeof METODOS)[number]['id'];
 
-/** Endereços inventados, para testar sem digitar dados de ninguém. */
-export const ENDERECOS = [
-  { id: 'padaria', quem: 'Tainá Rocha', lugar: 'Ateliê da Esquina', rua: 'Rua das Assadeiras, 52, Vila Fornada' },
-  { id: 'estudio', quem: 'Nilo Prado', lugar: 'Estúdio Régua', rua: 'Travessa do Corte Reto, 21, Vila Fornada' },
-  { id: 'casa', quem: 'Iara Lima', lugar: 'Casa do Quintal', rua: 'Alameda da Aveia, 9, Jardim Cacau' },
-] as const;
-
 const FERIADOS = ['01-01', '12-25'];
 
 export type Dia = { iso: string; titulo: string; data: string; vanAberta: boolean };
@@ -40,6 +33,15 @@ export function diasDeEntrega(agora: Date, n = 3): Dia[] {
     dias.push({ iso, titulo: i === 1 ? 'Amanhã' : semana[0]!.toUpperCase() + semana.slice(1), data: escrever(ms, { day: 'numeric', month: 'short' }), vanAberta: i > 1 || hora < CORTE });
   }
   return dias;
+}
+
+/** O dia útil que vem `n` dias úteis depois do despacho. Passou das 14h, o despacho fica para o dia seguinte. */
+export function diaUtilDepois(agora: Date, n: number) {
+  const { dia, hora } = emSaoPaulo(agora), util = (ms: number) => ![0, 6].includes(new Date(ms).getUTCDay()) && !FERIADOS.includes(new Date(ms).toISOString().slice(5, 10));
+  let ms = dia + (hora < CORTE ? 0 : 864e5);
+  while (!util(ms)) ms += 864e5;
+  for (let i = 0; i < n;) { ms += 864e5; if (util(ms)) i++; }
+  return escrever(ms, { weekday: 'long', day: 'numeric', month: 'short' }).replace('-feira', '');
 }
 
 export const metodoAberto = (d: Dia, m: Metodo) => m !== 'van' || d.vanAberta;

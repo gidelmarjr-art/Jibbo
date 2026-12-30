@@ -47,4 +47,7 @@ export function completar(e: Espacos, disponiveis: string[]): Espacos {
   return novo;
 }
 
+/** Um sabor diferente em cada lugar, alternando as cores da lista. */
+export const ORDEM = [0, 6, 3, 11, 14, 8, 1, 5, 9, 12, 2, 13, 7, 10, 15, 4];
+
 export const subtotal = (e: Espacos, preco: (id: string) => number) => Math.round(e.reduce((s, id) => s + (id ? preco(id) : 0), 0) * 100) / 100;

@@ -33,7 +33,7 @@ const FRUTAS = [
 const FOTOS = [
   ['mesa', '/momentos', 'Cabe no seu dia', -90],
   ['grade', '/sabores', `Os ${quantosSabores} sabores`, -170],
-  ['porta', '/entrega', 'Como a caixa chega', -240],
+  ['porta', '/como-chega', 'Como a caixa chega', -240],
   ['dentro', '/nutricao', 'O que tem dentro', -130],
 ] as const;
 
@@ -61,7 +61,7 @@ export function Abertura({ fase }: { fase: Fase }) {
           <p className="selo chega"><strong>{AZUL.proteina} g</strong> de proteína em cada barra</p>
           <p className="inicio-fala chega">Barra de proteína com fruta de verdade e capa fina<span className="max-sm:hidden">, feita no forno e entregue na sua porta</span>.</p>
           <div className="inicio-acao chega">
-            {van && <a {...link('/entrega')} className="group block leading-tight"><span className="block text-corpo opacity-80">Próxima van</span><span className="texto-link text-lead group-hover:underline-offset-8">{van.titulo}, {METODOS[0].horario}</span></a>}
+            {van && <a {...link('/como-chega')} className="group block leading-tight"><span className="block text-corpo opacity-80">Próxima van</span><span className="texto-link text-lead group-hover:underline-offset-8">{van.titulo}, {METODOS[0].horario}</span></a>}
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a {...link('/minha-caixa')} className="botao botao-branco max-md:w-full">Montar a minha caixa <Seta para="dir" /></a>
               <a {...link('/favoritos')} className="botao [--b2:var(--color-tinta)] [--b:color-mix(in_srgb,var(--color-fundo)_18%,transparent)] max-md:hidden">Ver os favoritos</a>
