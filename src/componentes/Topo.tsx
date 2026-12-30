@@ -44,7 +44,7 @@ export function Topo({ fase }: { fase: Fase }) {
         </nav>
         <div className="flex items-center gap-2 justify-self-end">
           <a {...link('/minha-caixa', () => setMenu(false))} data-caixa className={`botao min-h-11! gap-3! px-5! py-0! max-[380px]:gap-2! max-[380px]:px-4! ${solto && !menu ? '' : 'botao-branco'}`}>
-            <span className="whitespace-nowrap max-[345px]:hidden">Minha caixa</span><span className="min-[346px]:hidden">Caixa</span> <span className="numero" aria-label={`${cheios(espacos)} de ${espacos.length} barras`}>{cheios(espacos)}/{espacos.length}</span>
+            <span className="whitespace-nowrap max-[374px]:hidden">Minha caixa</span><span className="min-[375px]:hidden">Caixa</span> <span className="numero" aria-label={`${cheios(espacos)} de ${espacos.length} barras`}>{cheios(espacos)}/{espacos.length}</span>
           </a>
           <button ref={botao} type="button" className="grid size-11 place-items-center rounded-full lg:hidden" aria-expanded={menu} aria-label={menu ? 'Fechar o menu' : 'Abrir o menu'} onClick={() => setMenu(!menu)}>
             <span aria-hidden className="relative block h-3.5 w-7">

@@ -94,19 +94,21 @@ export function revoada(antes: Espacos, agora: Espacos, caixa: HTMLElement, file
   const viagens = agora.flatMap((id, i) => [...(antes[i] && antes[i] !== id && !id ? [{ i, id: antes[i], entra: false }] : []), ...(id && antes[i] !== id ? [{ i, id, entra: true }] : [])]);
   const espera = Math.min(55, 520 / viagens.length), subiu = new Set<string>();
   viagens.forEach(({ i, id, entra }, ordem) => {
-    const lugar = caixa.children[i]?.querySelector<HTMLElement>('.espaco'), emPe = fileira.querySelector<HTMLImageElement>(`[data-barra="${id}"]`);
+    const filho = caixa.children[i] as HTMLElement | undefined, lugar = filho?.querySelector<HTMLElement>('.espaco') ?? filho, emPe = fileira.querySelector<HTMLImageElement>(`[data-barra="${id}"]`);
     if (!lugar || !emPe) return;
-    const a = emPe.getBoundingClientRect(), b = lugar.getBoundingClientRect(), k = a.height / b.width;
-    // no celular a fileira rola: a barra que está fora da tela sai da beirada
-    const dx = Math.min(innerWidth + 40, Math.max(-40, a.x + a.width / 2)) - (b.x + b.width / 2), dy = a.y + a.height / 2 - (b.y + b.height / 2);
+    const a = emPe.getBoundingClientRect(), b = lugar.getBoundingClientRect();
+    // na miniatura da caixa, presa embaixo no celular, a barra chega em pé e o voo não acompanha a rolagem
+    const naMini = b.height > b.width, k = a.height / (naMini ? b.height : b.width);
+    // a barra que está fora da tela sai da beirada
+    const dx = Math.min(innerWidth + 40, Math.max(-40, a.x + a.width / 2)) - (b.x + b.width / 2), dy = Math.min(innerHeight + 80, Math.max(-80, a.y + a.height / 2)) - (b.y + b.height / 2);
     const viajante = document.createElement('div'), img = new Image(), tempo = { duration: entra ? 640 : 460, delay: ordem * espera, fill: 'both' } as const;
     viajante.className = 'viajante'; viajante.setAttribute('aria-hidden', 'true');
-    img.src = `/img/${saborPor(id)!.foto}-deitada.webp`; img.alt = '';
-    Object.assign(viajante.style, { left: `${b.x}px`, top: `${b.y + scrollY}px`, width: `${b.width}px`, height: `${b.height}px` });
+    img.src = `/img/${saborPor(id)!.foto}-${naMini ? 'embalagem' : 'deitada'}.webp`; img.alt = '';
+    Object.assign(viajante.style, { position: naMini ? 'fixed' : 'absolute', left: `${b.x}px`, top: `${b.y + (naMini ? 0 : scrollY)}px`, width: `${b.width}px`, height: `${b.height}px` });
     viajante.append(img); document.body.append(viajante);
     const anda = (q: [string, string]) => (entra ? q : q.toReversed());
     viajante.animate({ translate: anda([`${dx}px 0`, '0 0']) }, { ...tempo, easing: entra ? 'cubic-bezier(.55,0,.2,1)' : 'cubic-bezier(.4,0,.6,1)' });
-    img.animate({ rotate: anda(['-90deg', '0deg']), scale: anda([`${k}`, '1']) }, { ...tempo, easing: 'cubic-bezier(.45,0,.15,1)' });
+    img.animate({ rotate: anda([naMini ? '-14deg' : '-90deg', '0deg']), scale: anda([`${k}`, '1']) }, { ...tempo, easing: 'cubic-bezier(.45,0,.15,1)' });
     if (!entra) img.animate({ opacity: [1, 1, 0] }, tempo);
     // primeiro para cima, depois para o lado: sai da fileira sem atropelar as vizinhas
     void img.animate({ translate: anda([`0 ${dy}px`, '0 0']) }, { ...tempo, easing: entra ? 'cubic-bezier(.2,.75,.25,1)' : 'cubic-bezier(.6,0,.8,.4)' }).finished.finally(() => viajante.remove());
