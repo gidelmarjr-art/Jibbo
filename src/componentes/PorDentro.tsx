@@ -32,13 +32,13 @@ function Conteudo({ ativo, escala }: { ativo: number; escala?: MotionValue<numbe
         {PARTES.map((p, i) => <i key={p.nome} aria-hidden className="ponto" data-ativo={i === ativo} style={{ left: `${p.x}%`, top: `${p.y}%` }} />)}
       </div>
       <div className="margem absolute inset-0 flex flex-col justify-end pb-[5svh] deitada:justify-center deitada:pb-0">
-        <h2 className="titulo text-[clamp(2.5rem,min(5vw,10svh),5.5rem)] deitada:max-w-[34vw]">Abra e veja o que tem dentro</h2>
+        <h2 className="titulo text-[clamp(2.5rem,min(4.2vw,8.6svh),5rem)] deitada:max-w-[34vw]">Abra e veja o que tem dentro</h2>
         <ul className="mt-[3svh] deitada:mt-[5svh] deitada:max-w-[30vw]">
           {PARTES.map((p, i) => {
             const aceso = ativo < 0 || i === ativo;
             return (
               <li key={p.nome} className="py-[0.7svh]">
-                <span className={`font-titulo text-[clamp(1.4rem,2vw,2rem)] leading-tight font-bold transition-colors duration-300 ${aceso ? 'text-fundo' : 'text-noite-suave'}`}>{p.nome}</span>
+                <span className={`font-titulo text-[clamp(1.4rem,min(1.6vw,3.2svh),1.75rem)] leading-tight font-bold transition-colors duration-300 ${aceso ? 'text-fundo' : 'text-noite-suave'}`}>{p.nome}</span>
                 <span className={`grid transition-[grid-template-rows,opacity] duration-500 ease-corte ${aceso ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}><span className="overflow-hidden">{p.texto}</span></span>
               </li>
             );

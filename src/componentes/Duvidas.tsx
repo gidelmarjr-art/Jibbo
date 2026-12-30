@@ -18,7 +18,7 @@ const DUVIDAS = [
 export function Duvidas() {
   const [aberta, setAberta] = useState(0);
   return (
-    <section id="duvidas" tabIndex={-1} aria-labelledby="t-duvidas" className="margem grid gap-10 bg-fundo py-[clamp(5.5rem,11vw,10rem)] lg:grid-cols-12 lg:gap-x-6">
+    <section id="duvidas" tabIndex={-1} aria-labelledby="t-duvidas" className="margem grid gap-10 bg-fundo py-(--folga) lg:grid-cols-12 lg:gap-x-6">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-28">
           <Titulo id="t-duvidas" linhas={['Dúvidas', 'comuns']} />
@@ -26,16 +26,16 @@ export function Duvidas() {
           <Entra i={3}><a {...link('/nutricao')} className="botao botao-claro mt-6">Ver o rótulo</a></Entra>
         </div>
       </div>
-      <ul className="space-y-2 lg:col-span-7">
+      <ul className="space-y-1.5 lg:col-span-7">
         {DUVIDAS.map(([p, r], i) => {
           const sim = i === aberta;
           return (
             <li key={p}>
               <Entra i={i % 5} y={16} className={`rounded-(--rm) transition-colors duration-300 ${sim ? 'bg-ceu' : 'bg-painel hover:bg-[#dfe6f1]'}`}>
-                <h3><button type="button" id={`p-${i}`} aria-expanded={sim} aria-controls={`r-${i}`} onClick={() => setAberta(sim ? -1 : i)} className="flex w-full items-center justify-between gap-5 rounded-(--rm) px-6 py-5 text-left text-[1.1875rem] leading-snug font-bold">
+                <h3><button type="button" id={`p-${i}`} aria-expanded={sim} aria-controls={`r-${i}`} onClick={() => setAberta(sim ? -1 : i)} className="flex w-full items-center justify-between gap-5 rounded-(--rm) px-6 py-[clamp(0.7rem,1.4svh,1rem)] text-left text-[1.0938rem] max-lg:py-4 leading-snug font-bold">
                   {p}<span aria-hidden className={`mais ${sim ? 'aberto' : ''}`} />
                 </button></h3>
-                <div id={`r-${i}`} role="region" aria-labelledby={`p-${i}`} inert={!sim} className={`grid transition-[grid-template-rows] duration-500 ease-corte ${sim ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}><p className="overflow-hidden"><span className="block max-w-[54ch] px-6 pb-6">{r}</span></p></div>
+                <div id={`r-${i}`} role="region" aria-labelledby={`p-${i}`} inert={!sim} className={`grid transition-[grid-template-rows] duration-500 ease-corte ${sim ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}><p className="overflow-hidden"><span className="block max-w-[54ch] px-6 pb-5">{r}</span></p></div>
               </Entra>
             </li>
           );

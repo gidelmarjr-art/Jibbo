@@ -13,9 +13,9 @@ export function PaginaSabores() {
   const ativa = useVitrine((s) => s.id), focar = useVitrine((s) => s.ir), colocar = useCaixa((s) => s.colocar), voando = usePagina((s) => s.voando);
   return (
     <>
-      <section id="sabores" tabIndex={-1} aria-labelledby="t-prateleira" data-voando={voando || undefined} className="bg-fundo pt-[calc(var(--borda)+6rem)] pb-[clamp(3.5rem,6vw,5.5rem)]">
-        <div className="margem flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pb-6">
-          <Titulo nivel={1} id="t-prateleira" linhas={[`${QuantosSabores}, lado a lado`]} className="text-[min(12vw,clamp(2.5rem,1.6rem+3.7vw,5.5rem))]!" />
+      <section id="sabores" tabIndex={-1} aria-labelledby="t-prateleira" data-voando={voando || undefined} className="bg-fundo pt-(--topo) pb-(--folga)">
+        <div className="margem flex flex-wrap items-end justify-between gap-x-10 gap-y-3 pb-5">
+          <Titulo nivel={1} id="t-prateleira" linhas={[`${QuantosSabores}, lado a lado`]} className="text-[min(12vw,clamp(2.5rem,min(1.6rem+2.6vw,7.6svh),4.25rem))]!" />
           <Entra i={2} y={16}><p className="max-w-[38ch] text-lead leading-snug">Escolha uma barra para ver do que ela é feita. O rótulo completo vem logo abaixo.</p></Entra>
         </div>
         {FILEIRAS.map((fileira, f) => <div key={f} className="colunas">
@@ -32,8 +32,8 @@ export function PaginaSabores() {
                 <div className="coluna-texto z-[2]" inert={!aberta}>
                   <h2 className="titulo text-sub leading-none! max-lg:hidden">{nomeDe(s)}</h2>
                   <p className="leading-snug font-medium lg:mt-2"><span className="max-xl:hidden">{s.descricao}</span><span className="xl:hidden">{s.resumo}</span></p>
-                  <dl className="numero mt-4 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-4">
-                    {[['Proteína', `${s.proteina} g`], ['Fibras', `${s.fibra} g`], ['Açúcares', `${s.acucar} g`], ['Energia', `${s.kcal} kcal`]].map(([n, v]) => <div key={n} className="flex flex-col-reverse leading-tight"><dt className="text-mini">{n}</dt><dd className="font-titulo text-[1.5rem] leading-none font-extrabold whitespace-nowrap">{v}</dd></div>)}
+                  <dl className="numero mt-4 grid grid-cols-2 gap-x-4 gap-y-2 lg:grid-cols-4 lg:max-xl:gap-x-2">
+                    {[['Proteína', `${s.proteina} g`], ['Fibras', `${s.fibra} g`], ['Açúcares', `${s.acucar} g`], ['Energia', `${s.kcal} kcal`]].map(([n, v]) => <div key={n} className="flex flex-col-reverse leading-tight"><dt className="text-mini">{n}</dt><dd className="font-titulo text-[1.5rem] leading-none font-extrabold whitespace-nowrap lg:max-xl:text-[1.25rem]">{v}</dd></div>)}
                   </dl>
                   <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
                     {s.disponivel

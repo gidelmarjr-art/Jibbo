@@ -12,7 +12,7 @@ export function Leque() {
   const caixa = useRef<HTMLDivElement>(null), visto = useInView(caixa, { once: true, amount: 0.3 });
   const voando = usePagina((s) => s.voando), [voltou] = useState(() => usePagina.getState().voando), [foco, setFoco] = useState(Math.round(MEIO)), s = sabores[foco]!;
   return (
-    <section id="sabores" tabIndex={-1} aria-labelledby="t-sabores" data-voando={voando || undefined} className="overflow-clip bg-fundo pt-[clamp(5.5rem,10vw,9rem)] pb-[clamp(1rem,3vw,3rem)]">
+    <section id="sabores" tabIndex={-1} aria-labelledby="t-sabores" data-voando={voando || undefined} className="overflow-clip bg-fundo pt-(--folga) pb-4">
       <div className="margem grid items-end gap-6 lg:grid-cols-[auto_minmax(0,26rem)] lg:justify-between lg:[&_h2]:whitespace-nowrap">
         <Titulo id="t-sabores" linhas={[`${QuantosSabores} sabores,`, 'o mesmo corte']} />
         <Entra i={2}><p className="max-w-[34ch] text-lead leading-snug">Toda barra tem 60 g, 20 g de proteína e o mesmo tamanho. Aqui você só escolhe o gosto.</p></Entra>

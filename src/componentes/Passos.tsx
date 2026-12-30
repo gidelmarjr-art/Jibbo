@@ -12,7 +12,7 @@ const PASSOS = [
 /** A receita em cinco cartões que descem como uma escada. No celular, é uma fileira para arrastar. */
 export function Passos() {
   return (
-    <section aria-labelledby="t-passos" className="cartao overflow-hidden bg-noite py-[clamp(4.5rem,9vw,8rem)] text-fundo">
+    <section aria-labelledby="t-passos" className="cartao overflow-hidden bg-noite py-(--folga) text-fundo">
       <div className="margem grid items-end gap-6 lg:grid-cols-12">
         <Titulo id="t-passos" linhas={['Da aveia', 'ao pacote']} className="lg:col-span-7" />
         <Entra i={2} className="lg:col-span-5 lg:pl-[2vw]"><p className="max-w-[34ch] text-lead leading-snug text-noite-suave">Cada fornada passa pelas mesmas cinco etapas, na mesma ordem, na mesma bancada.</p></Entra>
@@ -22,9 +22,9 @@ export function Passos() {
           <li key={nome} style={{ '--i': i } as CSSProperties}>
             <Entra i={i} className="overflow-hidden rounded-(--rm) bg-noite-2">
               {foto
-                ? <img src={`/img/passo-${foto}.webp`} width={520} height={520} alt="" loading="lazy" className="aspect-square w-full object-cover" />
-                : <div aria-hidden className="relative aspect-square overflow-hidden bg-ceu">{['cookie', 'mirtilo', 'morango'].map((f, n) => <img key={f} src={`/img/${f}-embalagem.webp`} alt="" loading="lazy" className="absolute top-[9%] h-[112%] w-auto" style={{ left: `${10 + n * 27}%`, rotate: `${(n - 1) * 7}deg` }} />)}</div>}
-              <div className="p-5"><h3 className="titulo text-[2rem]">{nome}</h3><p className="mt-2 leading-snug text-noite-suave">{texto}</p></div>
+                ? <img src={`/img/passo-${foto}.webp`} width={520} height={520} alt="" loading="lazy" className="passo-foto object-cover" />
+                : <div aria-hidden className="passo-foto relative overflow-hidden bg-ceu">{['cookie', 'mirtilo', 'morango'].map((f, n) => <img key={f} src={`/img/${f}-embalagem.webp`} alt="" loading="lazy" className="absolute top-[9%] h-[112%] w-auto" style={{ left: `${10 + n * 27}%`, rotate: `${(n - 1) * 7}deg` }} />)}</div>}
+              <div className="p-5"><h3 className="titulo text-[1.75rem]">{nome}</h3><p className="mt-2 leading-snug text-noite-suave">{texto}</p></div>
             </Entra>
           </li>
         ))}

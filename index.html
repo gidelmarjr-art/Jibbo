@@ -10,7 +10,12 @@
     <meta property="og:description" content="Escolha os sabores, monte a caixa e marque o dia da entrega." />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="/img/barra-inteira.webp" />
+    <script>
+      // quem entra pela porta da frente já vai baixando as fotos da abertura, antes de o site montar
+      if (location.pathname === '/') ['barra-inteira', 'mirtilo-esq', 'mirtilo-dir', 'mirtilo-splash', 'mirtilo-solto-1', 'mirtilo-solto-2', 'mirtilo-solto-3', 'mirtilo-solto-4', 'mirtilo-solto-5', 'mirtilo-solto-6'].forEach(function (n) {
+        document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href: '/img/' + n + '.webp' }));
+      });
+    </script>
     <style>
       /* a tela já nasce branca, como as portas da abertura */
       html { background: #fcfdff; }

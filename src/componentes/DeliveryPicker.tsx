@@ -39,32 +39,33 @@ export function DeliveryPicker() {
         <div className="mx-(--borda) max-lg:aspect-[4/3] max-lg:overflow-hidden max-lg:rounded-(--rg) lg:col-span-5 lg:mr-0">
           <img className="size-full object-cover object-[60%_70%] lg:sticky lg:top-3 lg:h-[calc(100svh-1.5rem)] lg:rounded-(--rg)" src="/img/entrega.webp" width={900} height={1124} loading="lazy" alt="Entregador com uma caixa azul nas mãos em frente a uma casa, com a van parada na rua" />
         </div>
-        <div className="margem py-[clamp(5rem,9vw,8rem)] lg:col-span-7 lg:pl-[5vw]">
-          <Titulo id="t-entrega" linhas={['Da nossa bancada', 'para a sua porta']} className="text-[clamp(2.75rem,1.4rem+4.6vw,5.75rem)]!" />
-          <Entra i={2}><p className="mt-6 max-w-[42ch] text-lead leading-snug">A van sai de manhã com tudo que foi pedido até as {CORTE}h da véspera. <span className="numero">Agora são {hora} em São Paulo.</span></p></Entra>
+        <div className="margem py-(--folga) lg:col-span-7 lg:pl-[3.5vw]">
+          <Titulo id="t-entrega" linhas={['Da nossa bancada', 'para a sua porta']} className="text-[clamp(2.75rem,min(1.4rem+2.6vw,7.8svh),4.5rem)]!" />
+          <Entra i={2}><p className="mt-4 max-w-[46ch] text-lead leading-snug">A van sai de manhã com tudo que foi pedido até as {CORTE}h da véspera. <span className="numero">Agora são {hora} em São Paulo.</span></p></Entra>
 
-          <Entra className="mt-12">
+          <div className="mt-[clamp(1.75rem,3.4svh,2.5rem)] grid gap-x-5 gap-y-6 xl:grid-cols-2">
+          <Entra>
             <fieldset>
-              <legend className="font-titulo text-[1.75rem] font-extrabold">Que dia?</legend>
-              <div className="mt-3 grid grid-cols-3 gap-2">
+              <legend className="font-titulo text-[1.5rem] leading-tight font-extrabold">Que dia?</legend>
+              <div className="mt-2.5 grid grid-cols-3 gap-2">
                 {dias.map((d) => (
-                  <label key={d.iso} className={`${opcao} flex-col items-start! gap-1! max-sm:px-3.5!`}>
+                  <label key={d.iso} className={`${opcao} flex-col items-start! gap-1! max-sm:px-3.5! xl:min-h-[7.25rem] xl:justify-between xl:px-4! xl:max-2xl:px-3.5!`}>
                     <input type="radio" name="dia" className="sr-only" checked={d === dia} onChange={() => setIso(d.iso)} />
-                    <span className="font-titulo text-[1.6rem] leading-none font-extrabold max-sm:text-[1.375rem]">{d.titulo}</span><span className="numero">{d.data}</span>
+                    <span className="font-titulo text-[1.5rem] leading-none font-extrabold max-sm:text-[1.375rem] xl:max-2xl:text-[1.375rem]">{d.titulo}</span><span className="numero">{d.data}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
           </Entra>
 
-          <Entra className="mt-8">
+          <Entra i={1}>
             <fieldset>
-              <legend className="font-titulo text-[1.75rem] font-extrabold">Em que horário?</legend>
-              <div className="mt-3 space-y-2">
+              <legend className="font-titulo text-[1.5rem] leading-tight font-extrabold">Em que horário?</legend>
+              <div className="mt-2.5 space-y-2">
                 {METODOS.map((m) => {
                   const pode = metodoAberto(dia, m.id);
                   return (
-                    <label key={m.id} className={opcao}>
+                    <label key={m.id} className={`${opcao} xl:min-h-[3.375rem] xl:py-2!`}>
                       <input type="radio" name="metodo" className="sr-only" disabled={!pode} checked={m === metodo} onChange={() => setMetodo(m.id)} />
                       <span className="flex-1"><strong className="block">{m.nome}</strong>{m.horario}</span>
                       <span className="numero font-bold">{pode ? real(m.preco) : `Fechou às ${CORTE}h`}</span>
@@ -76,11 +77,13 @@ export function DeliveryPicker() {
             </fieldset>
           </Entra>
 
-          <Entra className="mt-8">
+          </div>
+
+          <Entra className="mt-5">
             <fieldset>
-              <legend className="font-titulo text-[1.75rem] font-extrabold">Para onde?</legend>
-              <p className="mt-1">Endereços inventados, para você testar sem digitar os seus dados.</p>
-              <div className="mt-3 grid gap-2 md:grid-cols-3">
+              <legend className="font-titulo text-[1.5rem] leading-tight font-extrabold">Para onde?</legend>
+              <p>Endereços inventados, para você testar sem digitar os seus dados.</p>
+              <div className="mt-2.5 grid gap-2 md:grid-cols-3">
                 {ENDERECOS.map((e) => (
                   <label key={e.id} className={`${opcao} items-start!`}>
                     <input type="radio" name="endereco" className="sr-only" checked={endereco === e.id} onChange={() => setEndereco(e.id)} />
@@ -91,19 +94,19 @@ export function DeliveryPicker() {
             </fieldset>
           </Entra>
 
-          <Entra className="mt-10">
+          <Entra className="mt-5">
             {n === 0 ? (
-              <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-(--rm) bg-painel p-6 md:p-7">
-                <p className="max-w-[30ch] text-lead leading-snug">A caixa está vazia. Escolha as barras e volte para fechar o pedido.</p>
+              <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-(--rm) bg-painel p-5 md:px-6">
+                <p className="max-w-[36ch] leading-snug">A caixa está vazia. Escolha as barras e volte para fechar o pedido.</p>
                 <a ref={montar} {...link('/minha-caixa')} className="botao">Montar a caixa</a>
               </div>
             ) : <>
-            <dl className="numero grid grid-cols-[1fr_auto] items-baseline gap-y-1.5">
+            <dl className="numero grid grid-cols-[1fr_auto] items-baseline gap-y-1">
               <dt>Caixa com {n} {n > 1 ? 'barras' : 'barra'}</dt><dd className="text-right font-bold">{real(sub)}</dd>
               <dt>{metodo.nome}, {dia.titulo.toLowerCase()}</dt><dd className="text-right font-bold">{real(metodo.preco)}</dd>
-              <dt className="mt-2 font-bold">Total</dt><dd className="mt-2 text-right font-titulo text-[3rem] leading-none font-extrabold">{real(sub + metodo.preco)}</dd>
+              <dt className="mt-1 font-bold">Total</dt><dd className="mt-1 text-right font-titulo text-[2.25rem] leading-none font-extrabold">{real(sub + metodo.preco)}</dd>
             </dl>
-            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
               <button type="button" className="botao max-sm:w-full" disabled={falta > 0} aria-describedby="falta" onClick={finalizar}>Finalizar pedido</button>
               <p id="falta" className="max-w-[34ch] leading-snug">{falta > 0 ? <>{falta > 1 ? `Faltam ${falta} barras` : 'Falta 1 barra'} para fechar a caixa. <a {...link('/minha-caixa')} className="texto-link">Completar</a></> : 'Loja de demonstração: nada é cobrado nem enviado.'}</p>
             </div>
@@ -111,10 +114,10 @@ export function DeliveryPicker() {
           </Entra>
         </div>
       </div>
-      <div className="margem pt-[clamp(3rem,6vw,5.5rem)]">
+      <div className="margem pt-10">
         <Entra><h3 className="titulo text-sub">O caminho da sua caixa na van da manhã</h3></Entra>
-        <ol className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {CAMINHO.map(([quando, oque, cor], i) => <li key={quando}><Entra i={i} className="relative isolate h-full p-6 md:p-7"><span aria-hidden className="absolute inset-0 -z-1 rounded-(--rm)" style={{ background: cor }} /><p className="font-titulo text-[clamp(2rem,2.6vw,2.75rem)] leading-none font-extrabold">{quando}</p><p className="mt-3 max-w-[20ch] leading-snug font-medium">{oque}</p></Entra></li>)}
+        <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {CAMINHO.map(([quando, oque, cor], i) => <li key={quando}><Entra i={i} className="relative isolate h-full p-5 md:p-6"><span aria-hidden className="absolute inset-0 -z-1 rounded-(--rm)" style={{ background: cor }} /><p className="font-titulo text-[2rem] leading-none font-extrabold">{quando}</p><p className="mt-2 max-w-[20ch] leading-snug font-medium">{oque}</p></Entra></li>)}
         </ol>
       </div>
     </section>

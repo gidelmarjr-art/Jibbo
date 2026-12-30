@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cheios } from '../lib/caixa-regras.ts';
 import { useCaixa } from '../lib/loja.ts';
 import { link, usePagina } from '../lib/rota.ts';
+import type { Fase } from './Abertura.tsx';
 import { Marca } from './Marca.tsx';
 
 const LINKS = [['Favoritos', '/favoritos'], ['Sabores', '/sabores'], ['Rótulo', '/nutricao'], ['Nossa história', '/nossa-historia'], ['Entrega', '/entrega'], ['Dúvidas', '/duvidas']] as const;
@@ -18,9 +19,14 @@ function useSecaoAtual(pagina: string) {
   return atual;
 }
 
-export function Topo({ mostra }: { mostra: boolean }) {
+/** Na abertura, o topo entra logo como pílula, que se lê no branco e no azul, e só se solta quando as portas já saíram. */
+const PORTAS_MS = 2050;
+
+export function Topo({ fase }: { fase: Fase }) {
   const [menu, setMenu] = useState(false), [rolou, setRolou] = useState(false), pagina = usePagina((s) => s.pagina);
-  const solto = rolou || pagina === 'sabores', atual = useSecaoAtual(pagina), espacos = useCaixa((s) => s.espacos), { scrollY } = useScroll(), botao = useRef<HTMLButtonElement>(null);
+  const [portas, setPortas] = useState(false), abrindo = fase === 'abrindo';
+  useEffect(() => { if (!abrindo) return; const id = setTimeout(() => setPortas(true), PORTAS_MS); return () => clearTimeout(id); }, [abrindo]);
+  const solto = rolou || pagina === 'sabores' || fase === 'espera' || (abrindo && !portas), atual = useSecaoAtual(pagina), espacos = useCaixa((s) => s.espacos), { scrollY } = useScroll(), botao = useRef<HTMLButtonElement>(null);
   useMotionValueEvent(scrollY, 'change', (y) => setRolou(y > 24));
   useEffect(() => {
     document.documentElement.classList.toggle('trancado', menu);
@@ -31,7 +37,7 @@ export function Topo({ mostra }: { mostra: boolean }) {
   }, [menu]);
   return (
     <>
-      <header className={`topo ${mostra ? '' : 'recolhido'} ${solto && !menu ? 'na-pilula' : 'text-fundo'}`}>
+      <header className={`topo ${fase === 'aberta' ? '' : 'na-abertura'} ${solto && !menu ? 'na-pilula' : 'text-fundo'}`}>
         <a {...link('/', () => setMenu(false))} className="justify-self-start text-[2.375rem] leading-none max-[380px]:text-[2.125rem]" aria-label="Jibbo, início"><Marca /></a>
         <nav aria-label="Principal" className="hidden lg:flex">
           {LINKS.map(([n, p]) => <a key={p} {...link(p)} aria-current={p === `/${atual}` ? 'location' : undefined} className="flex h-10 items-center rounded-full px-3.5 font-semibold transition-colors hover:bg-current/12 aria-[current]:bg-current/12">{n}</a>)}

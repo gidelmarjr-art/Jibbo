@@ -36,7 +36,7 @@ export function App() {
     if (fase !== 'espera') return;
     let vivo = true;
     const f = sabores[0]!.foto;
-    const fotos = ['barra-inteira', `${f}-esq`, `${f}-dir`, `${f}-splash`].map((n) => carregar(`/img/${n}.webp`));
+    const fotos = ['barra-inteira', `${f}-esq`, `${f}-dir`, `${f}-splash`, ...[1, 2, 3, 4, 5, 6].map((n) => `${f}-solto-${n}`)].map((n) => carregar(`/img/${n}.webp`));
     void Promise.race([Promise.all([...fotos, document.fonts.load('900 100px "Big Shoulders Variable"')]), new Promise((ok) => setTimeout(ok, 3000))]).then(() => { if (vivo) setFase('abrindo'); });
     return () => { vivo = false; };
   }, [fase]);
@@ -75,7 +75,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <a {...link('/favoritos')} className="sr-only z-[80] bg-tinta p-4 text-fundo focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Pular para os favoritos</a>
-      <Topo mostra={fase === 'aberta'} />
+      <Topo fase={fase} />
       {pagina === 'sabores' ? <main><PaginaSabores /></main> : <main>
         <Abertura fase={fase} />
         <Favoritos />
