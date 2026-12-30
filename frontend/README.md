@@ -2,6 +2,8 @@
 
 O site da loja e o painel, em React 19, Vite 8, TypeScript, Tailwind 4, Motion e Zustand. O que ele espera da API está em [docs/api.md](../docs/api.md).
 
+O código é só para consulta. Veja [Uso do código](../README.md#uso-do-código).
+
 ## Páginas
 
 | Rota                                                                                   | Conteúdo                                                                                                                                                                                                        |
@@ -20,27 +22,7 @@ O site da loja e o painel, em React 19, Vite 8, TypeScript, Tailwind 4, Motion e
 
 Quem abre o pagamento sem carrinho ou sem endereço volta para o que ficou faltando. Se um sabor acaba, o preço muda ou a van fecha no meio da compra, a tela avisa antes de cobrar.
 
-## Mexer no código
-
-Com Node 24:
-
-```powershell
-npm install
-npm run dev
-```
-
-O site abre em http://localhost:5190 e o painel em http://localhost:5190/painel. Sem a [API](../backend/README.md#mexer-no-código) ligada, as páginas abrem, mas não dá para calcular a entrega nem comprar.
-
-| Comando                        | Para que serve                                                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `npm run build`                | Confere os tipos e gera a versão final em `dist/`                                                                                          |
-| `npm run preview`              | Mostra a versão final em http://localhost:5191                                                                                             |
-| `npm run testes`               | Testa as regras da caixa, da entrega, do carrinho, do pagamento e da conta de proteína, e confere se o site e a API dizem os mesmos preços |
-| `npm run no-ar -- https://...` | Confere a loja publicada, sem comprar nada                                                                                                 |
-| `npm run fotos`                | Recorta as fotos de `materiais/fotos` e grava em `public/img`. Com um nome no fim (`npm run fotos -- hero-`), refaz só essas               |
-| `npm run embalagens`           | Refaz as embalagens de todos os sabores. Precisa do Chrome instalado                                                                       |
-
-### Para testar a compra
+## Para testar a compra
 
 - **Dados:** "Preencher com um exemplo", na entrega, põe dados inventados.
 - **Cartão:** `4242 4242 4242 4242` é aprovado e `4000 0000 0000 0002` é recusado. Um cartão comum é barrado na tela.
@@ -77,26 +59,6 @@ public/img/               fotos prontas, que o site usa
 scripts/                  recorte das fotos, embalagens e a conferência da loja no ar
 ```
 
-## O que mudar e onde
-
-| Para mudar                                   | Onde                                                                                                                                        |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Preço, estoque, esgotado e cupons            | No painel. Sem estoque, o site sugere o sabor escrito em `substituto`, no `sabores.json`                                                    |
-| Texto, ingredientes e composição de um sabor | `src/lib/sabores.json`                                                                                                                      |
-| Preço que vem junto com o site               | `src/lib/sabores.json` e `../backend/app/dados/loja.json`. Um teste avisa se forem diferentes                                               |
-| Sabor da abertura                            | É sempre o primeiro de `sabores.json`. A foto dele inteiro é `barra-inteira.webp`                                                           |
-| Van, horário de corte e feriados             | `src/lib/entrega.ts` e `../backend/app/servicos/entrega.py`. Um teste avisa se forem diferentes                                             |
-| Frete e prazos da transportadora             | Só em `../backend/app/servicos/entrega.py`                                                                                                  |
-| Parcelas                                     | `PARCELAS`, em `src/lib/pagamento.ts`, e a mesma regra em `../backend/app/servicos/pagamentos.py`                                           |
-| Tempo do Pix                                 | `PIX_MINUTOS`, em `src/lib/pagamento.ts` e no ambiente da API                                                                               |
-| Tamanhos da caixa                            | `TAMANHOS`, em `src/lib/caixa-regras.ts`, e a frase de cada um em `PARA`, no `PaginaCaixa.tsx`. Use números que fechem fileiras de 2 e de 4 |
-| Cores do site                                | `--color-azul`, `--color-ceu`, `--color-tinta` e `--color-painel`, no começo de `src/estilos.css`                                           |
-| Cantos arredondados                          | `--rg` nos cartões grandes e `--rm` nos menores, em `src/estilos.css`                                                                       |
-| Tamanho dos títulos e respiro das seções     | `--text-chamada` e `--folga`, em `src/estilos.css`                                                                                          |
-| E-mail de contato                            | `PaginaTexto.tsx`. Hoje é um endereço de exemplo                                                                                            |
-
-**Para criar um sabor:** acrescente em `sabores.json` (o campo `em` é a largura do nome, em letras) e em `../backend/app/dados/loja.json`, gere as imagens e rode `python -m app.semear` no backend. O número de sabores nos textos se ajusta sozinho, menos no `index.html`.
-
 ## Movimento
 
 - **Abertura:** toca só ao entrar em `/`. As frutas em volta da barra estão na lista `FRUTAS`, em `Abertura.tsx`, com a foto, o tamanho e o lugar de cada uma.
@@ -114,16 +76,8 @@ Para fora vai só o CEP, para o [ViaCEP](https://viacep.com.br), que devolve a r
 
 ## Fotos
 
-Todas as fotos foram **geradas por IA** e são ilustrativas. Onze sabores nascem das fotos dos cinco primeiros, com a capa, a massa e a calda pintadas de outra cor: a tabela `DERIVADOS`, em `scripts/fotos.mjs`, diz de qual foto cada um sai, e as cores ficam em `scripts/derivar.mjs`.
-
-Para usar a foto própria de um desses onze:
-
-1. Ponha a foto em `materiais/fotos`, com o nome no mesmo padrão dos cinco primeiros.
-2. Passe o sabor de `DERIVADOS` para `SABORES`, em `scripts/fotos.mjs`, e tire a linha `soltos` dele em `sabores.json`.
-3. Rode `npm run fotos` e `npm run embalagens`.
-
-As fotos em volta do nome JIBBO saem da lista `RECORTES`, no mesmo `scripts/fotos.mjs`.
+Todas as fotos foram **geradas por IA** e são ilustrativas. Onze sabores nascem das fotos dos cinco primeiros, com a capa, a massa e a calda pintadas de outra cor.
 
 ## O que é de amostra
 
-Preços, valores nutricionais, ingredientes, alérgenos, prazos, a história da Lia e do Caio, as etapas da fornada e as respostas das dúvidas são exemplos. Troque antes de vender de verdade.
+Preços, valores nutricionais, ingredientes, alérgenos, prazos, a história da Lia e do Caio, as etapas da fornada e as respostas das dúvidas são exemplos.

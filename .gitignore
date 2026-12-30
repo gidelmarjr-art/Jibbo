@@ -7,3 +7,5 @@ __pycache__
 *.local
 .env*
 !.env.example
+# comandos e passo a passo do dono, só nesta máquina
+privado/

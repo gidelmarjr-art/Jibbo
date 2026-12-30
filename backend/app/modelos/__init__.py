@@ -1,4 +1,4 @@
-"""Tabelas do banco. Mudou alguma coisa aqui? Gere a migração (backend/README.md)."""
+"""Tabelas do banco. Mudou alguma coisa aqui? Gere a migração."""
 from app.modelos.cupom import Cupom
 from app.modelos.pedido import Barra, Caixa, Cobranca, Email, Historico, Pedido
 from app.modelos.sabor import Movimento, Sabor

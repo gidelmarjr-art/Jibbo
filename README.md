@@ -6,7 +6,7 @@ Loja de barras de proteína em dezesseis sabores, com **pedido de ponta a ponta*
 
 **Projeto de portfólio:** a loja funciona inteira, mas o pagamento é simulado e nada é cobrado nem enviado. O conteúdo ainda é de amostra.
 
-**Neste arquivo:** [O que o site faz](#o-que-o-site-faz) · [As páginas](#as-páginas) · [Como um pedido anda](#como-um-pedido-anda) · [Como o projeto é organizado](#como-o-projeto-é-organizado) · [Como funciona por dentro](#como-funciona-por-dentro)
+**Neste arquivo:** [O que o site faz](#o-que-o-site-faz) · [As páginas](#as-páginas) · [Como um pedido anda](#como-um-pedido-anda) · [Como o projeto é organizado](#como-o-projeto-é-organizado) · [Como funciona por dentro](#como-funciona-por-dentro) · [Uso do código](#uso-do-código)
 
 ## O que o site faz
 
@@ -84,8 +84,6 @@ A entrada é só com a senha da loja. As fotos abaixo foram tiradas em uma cópi
 | Sabores | Dar entrada e saída de barras, mudar o preço e tirar um sabor da loja sem apagar                                 |
 | Cupons  | Criar desconto ou entrega grátis, com mínimo, limite de usos e último dia, e ligar ou desligar                   |
 
-**Quer mexer no painel?** Rode a loja na sua máquina, como mostra o [README do backend](backend/README.md#mexer-no-código). A senha de teste está em [backend/.env.example](backend/.env.example).
-
 ### No celular
 
 O site tem uma composição própria para telas pequenas. Na caixa, cada sabor vira um cartão, e a miniatura fica presa embaixo.
@@ -128,7 +126,7 @@ backend/            O servidor, em Python
 docs/               O contrato entre as duas partes e as fotos deste README
 ```
 
-Cada parte tem o próprio README, com os comandos e os detalhes: [frontend](frontend/README.md) e [backend](backend/README.md). As rotas e os formatos estão em [docs/api.md](docs/api.md), e o passo a passo para colocar no ar, em [Publicar](backend/README.md#publicar).
+Cada parte tem o próprio README, com os detalhes: [frontend](frontend/README.md) e [backend](backend/README.md). As rotas e os formatos estão em [docs/api.md](docs/api.md).
 
 ### Tecnologias
 
@@ -142,7 +140,7 @@ Cada parte tem o próprio README, com os comandos e os detalhes: [frontend](fron
 | Python 3.13 e FastAPI | Servidor com as rotas e as regras da loja                         |
 | PostgreSQL 17         | Banco com sabores, estoque, cupons, pedidos e e-mails             |
 | SQLAlchemy e Alembic  | Conversa com o banco e mudanças nas tabelas                       |
-| Docker                | O banco na sua máquina com um comando só                          |
+| Docker                | O banco usado no desenvolvimento e nos testes                     |
 | Vercel e Supabase     | Hospedagem para a qual o site, o servidor e o banco estão prontos |
 
 ## Como funciona por dentro
@@ -159,3 +157,7 @@ Cada parte tem o próprio README, com os comandos e os detalhes: [frontend](fron
 - **Dado pessoal com prazo:** nome, contato, CPF e endereço são apagados 90 dias depois de um cancelamento e 5 anos depois de uma entrega.
 - **Testes:** são 99 no servidor, contra um PostgreSQL de verdade, e 31 no site.
 - **Acessibilidade:** quem prefere menos movimento no aparelho vê o site direto, sem a abertura e com o mesmo conteúdo. O site também funciona pelo teclado.
+
+## Uso do código
+
+O código está aqui só para ser visto, como portfólio. **Todos os direitos são reservados:** ele não pode ser baixado para uso, copiado, modificado nem publicado, inteiro ou em parte, sem autorização do autor.

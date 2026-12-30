@@ -30,7 +30,7 @@ def _tabelas():
             if not c.execute("SELECT 1 FROM pg_database WHERE datname = %s", [nome]).fetchone():
                 c.execute(psycopg.sql.SQL("CREATE DATABASE {}").format(psycopg.sql.Identifier(nome)))
     except psycopg.OperationalError:
-        pytest.exit("Sem banco para testar. Suba com: docker compose up -d --wait", 1)
+        pytest.exit("Sem banco para testar: o PostgreSQL do Docker está desligado", 1)
     # pelas migrações, e não por create_all: assim elas também são testadas
     command.upgrade(Alembic("alembic.ini"), "head")
     yield

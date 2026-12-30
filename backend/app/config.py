@@ -7,7 +7,7 @@ from pydantic import AliasChoices, Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL, make_url
 
-# valores de `.env.example`: servem só na máquina de quem desenvolve
+# valores de exemplo: servem só na máquina de quem desenvolve
 DE_TESTE = {"trocar-em-producao", "jibbo-painel-local"}
 NA_VERCEL = bool(os.getenv("VERCEL"))
 

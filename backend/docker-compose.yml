@@ -1,4 +1,4 @@
-# O banco na sua máquina: docker compose up -d --wait
+# O banco usado no desenvolvimento e nos testes
 name: jibbo
 
 services:

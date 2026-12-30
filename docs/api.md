@@ -1,8 +1,8 @@
 # A API da loja
 
-O contrato entre o site e o servidor. No site, as chamadas ficam em [`frontend/src/lib/servidor.ts`](../frontend/src/lib/servidor.ts) e [`frontend/src/painel/dados.ts`](../frontend/src/painel/dados.ts). Com a API ligada, a lista completa de campos está em http://localhost:8010/docs.
+O contrato entre o site e o servidor. No site, as chamadas ficam em [`frontend/src/lib/servidor.ts`](../frontend/src/lib/servidor.ts) e [`frontend/src/painel/dados.ts`](../frontend/src/painel/dados.ts).
 
-O navegador nunca chama a API direto: ele fala com `/api/...` no próprio site, e quem repassa é o Vite na sua máquina ([`vite.config.ts`](../frontend/vite.config.ts)) ou a regra de [`vercel.ts`](../frontend/vercel.ts), quando publicado. Assim o cookie do painel é do site.
+O navegador nunca chama a API direto: ele fala com `/api/...`, no endereço do site, que repassa tudo pela regra de [`vercel.ts`](../frontend/vercel.ts). Assim o cookie do painel é do site.
 
 ## Rotas da loja
 
