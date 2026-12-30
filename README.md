@@ -4,7 +4,7 @@ Loja de barras de proteína em dezesseis sabores, com **pedido de ponta a ponta*
 
 ![Abertura do site: o nome JIBBO em letras grandes sobre um cartão azul, com uma barra de mirtilo partida no lugar da letra i](docs/fotos/abertura.webp)
 
-**Projeto de portfólio:** a loja funciona inteira, mas o pagamento é simulado e nada é cobrado nem enviado. O conteúdo ainda é de amostra.
+**Veja no ar:** [jibbo.vercel.app](https://jibbo.vercel.app). É um projeto de portfólio: a loja funciona inteira, mas o pagamento é simulado e nada é cobrado nem enviado. O conteúdo ainda é de amostra.
 
 **Neste arquivo:** [O que o site faz](#o-que-o-site-faz) · [As páginas](#as-páginas) · [Como um pedido anda](#como-um-pedido-anda) · [Como o projeto é organizado](#como-o-projeto-é-organizado) · [Como funciona por dentro](#como-funciona-por-dentro) · [Uso do código](#uso-do-código)
 
@@ -130,18 +130,18 @@ Cada parte tem o próprio README, com os detalhes: [frontend](frontend/README.md
 
 ### Tecnologias
 
-| Tecnologia            | Para que serve aqui                                               |
-| --------------------- | ----------------------------------------------------------------- |
-| React 19 e Vite 8     | Páginas do site e telas do painel                                 |
-| TypeScript 7          | Tipos que apontam erros antes de publicar                         |
-| Tailwind CSS 4        | Estilos, com as cores e as fontes da marca                        |
-| Motion 15             | Animações da abertura, das barras e das páginas                   |
-| Zustand 5             | Caixa e carrinho guardados no navegador                           |
-| Python 3.13 e FastAPI | Servidor com as rotas e as regras da loja                         |
-| PostgreSQL 17         | Banco com sabores, estoque, cupons, pedidos e e-mails             |
-| SQLAlchemy e Alembic  | Conversa com o banco e mudanças nas tabelas                       |
-| Docker                | O banco usado no desenvolvimento e nos testes                     |
-| Vercel e Supabase     | Hospedagem para a qual o site, o servidor e o banco estão prontos |
+| Tecnologia            | Para que serve aqui                                   |
+| --------------------- | ----------------------------------------------------- |
+| React 19 e Vite 8     | Páginas do site e telas do painel                     |
+| TypeScript 7          | Tipos que apontam erros antes de publicar             |
+| Tailwind CSS 4        | Estilos, com as cores e as fontes da marca            |
+| Motion 15             | Animações da abertura, das barras e das páginas       |
+| Zustand 5             | Caixa e carrinho guardados no navegador               |
+| Python 3.13 e FastAPI | Servidor com as rotas e as regras da loja             |
+| PostgreSQL 17         | Banco com sabores, estoque, cupons, pedidos e e-mails |
+| SQLAlchemy e Alembic  | Conversa com o banco e mudanças nas tabelas           |
+| Docker                | O banco usado no desenvolvimento e nos testes         |
+| Vercel e Supabase     | Hospedagem do site, do servidor e do banco            |
 
 ## Como funciona por dentro
 
