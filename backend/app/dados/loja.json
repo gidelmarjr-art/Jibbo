@@ -1,0 +1,24 @@
+{
+  "sabores": [
+    {"id":"mirtilo-aveia","nome":"Mirtilo Aveia","preco_centavos":1190,"estoque":240},
+    {"id":"morango-cacau","nome":"Morango Cacau","preco_centavos":1290,"estoque":220},
+    {"id":"amendoa-tostada","nome":"Amêndoa Tostada","preco_centavos":1290,"estoque":180},
+    {"id":"mel-baunilha","nome":"Mel Baunilha","preco_centavos":1290,"estoque":160},
+    {"id":"massa-de-cookie","nome":"Massa de Cookie","preco_centavos":1290,"estoque":0},
+    {"id":"frutas-vermelhas","nome":"Frutas Vermelhas","preco_centavos":1290,"estoque":200},
+    {"id":"menta-cacau","nome":"Menta Cacau","preco_centavos":1290,"estoque":90},
+    {"id":"brigadeiro-amargo","nome":"Brigadeiro Amargo","preco_centavos":1290,"estoque":240},
+    {"id":"doce-de-leite","nome":"Doce de Leite","preco_centavos":1390,"estoque":200},
+    {"id":"morango-baunilha","nome":"Morango Baunilha","preco_centavos":1290,"estoque":160},
+    {"id":"pao-de-mel","nome":"Pão de Mel","preco_centavos":1390,"estoque":120},
+    {"id":"mirtilo-cacau","nome":"Mirtilo Cacau","preco_centavos":1390,"estoque":180},
+    {"id":"cafe-amendoa","nome":"Café Amêndoa","preco_centavos":1390,"estoque":140},
+    {"id":"matcha-mel","nome":"Matcha Mel","preco_centavos":1390,"estoque":60},
+    {"id":"caramelo-salgado","nome":"Caramelo Salgado","preco_centavos":1390,"estoque":240},
+    {"id":"cacau-intenso","nome":"Cacau Intenso","preco_centavos":1390,"estoque":200}
+  ],
+  "cupons": [
+    {"codigo":"JIBBO10","texto":"10% nas barras","porcento":10},
+    {"codigo":"ENTREGA0","texto":"Entrega grátis","frete_gratis":true}
+  ]
+}

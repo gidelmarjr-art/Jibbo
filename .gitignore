@@ -1,6 +1,9 @@
-node_modules
-dist
-.taste-skill
-materiais/embalagem-*.png
-*.local
 .claude
+node_modules
+.venv
+__pycache__
+.pytest_cache
+.vercel
+*.local
+.env*
+!.env.example

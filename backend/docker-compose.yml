@@ -1,0 +1,13 @@
+# O banco na sua máquina: docker compose up -d --wait
+name: jibbo
+
+services:
+  banco:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: jibbo, POSTGRES_PASSWORD: jibbo, POSTGRES_DB: jibbo }
+    # 5450 para conviver com o CozyPet (5440) e com o PostgreSQL instalado no Windows (5432)
+    ports: ["127.0.0.1:5450:5432"]
+    volumes: ["banco:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "jibbo"], interval: 2s, timeout: 3s, retries: 30 }
+
+volumes: { banco: {} }
