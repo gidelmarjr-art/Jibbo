@@ -3,12 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "engines": { "node": "24.x" },
   "scripts": {
     "dev": "vite --port 5190",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 5191",
     "tipos": "tsc --noEmit",
     "testes": "node --test src/lib/*.test.ts",
+    "no-ar": "node scripts/no-ar.mjs",
     "fotos": "node scripts/fotos.mjs",
     "embalagens": "node scripts/embalagens.mjs"
   },

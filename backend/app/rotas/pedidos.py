@@ -49,7 +49,7 @@ def consultar(consulta: Consulta, banco: Banco, http: Request):
     CHUTES.conferir(http, banco)
     numero = consulta.numero.upper()
     try:
-        pedido = pedidos.achar(banco, numero if numero.startswith("JB-") else f"JB-{numero}")
+        pedido = pedidos.ver(banco, numero if numero.startswith("JB-") else f"JB-{numero}")
         if not pedido.email or pedido.email.casefold() != consulta.email.casefold():
             raise Recusa(404, NAO_ACHAMOS)
     except Recusa:
@@ -60,7 +60,7 @@ def consultar(consulta: Consulta, banco: Banco, http: Request):
 
 @rotas.get("/{numero}", response_model=PedidoSaida)
 def ver(numero: Dono, banco: Banco):
-    return pedidos.para_o_cliente(pedidos.achar(banco, numero))
+    return pedidos.para_o_cliente(pedidos.ver(banco, numero))
 
 
 @rotas.post("/{numero}/pix", response_model=PedidoSaida)

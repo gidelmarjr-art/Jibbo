@@ -140,6 +140,15 @@ def achar(banco: Session, id: str, travar: bool = False) -> Pedido:
     return pedido
 
 
+def ver(banco: Session, id: str) -> Pedido:
+    """O pedido de agora. Reserva que já venceu vence aqui mesmo: em hospedagem que dorme, a varredura pode demorar."""
+    pedido = achar(banco, id)
+    if pedido.situacao == "aguardando_pagamento" and pedido.reserva_ate <= datetime.now(UTC):
+        vencer_reservas(banco)
+        banco.refresh(pedido)
+    return pedido
+
+
 def cancelar(banco: Session, pedido: Pedido, motivo: str) -> None:
     """Quem chama já travou o pedido. As barras, o cupom e o dinheiro voltam na mesma transação."""
     pago = pagamentos.devolver_tudo(pedido)

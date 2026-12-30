@@ -118,13 +118,20 @@ O site abre em http://localhost:5190 e o painel em http://localhost:5190/painel.
 
 ## Como publicar
 
-1. **A API**, em qualquer lugar que rode um container (`backend/Dockerfile`) ou na Vercel, com a pasta `backend` como raiz. Preencha as variáveis de `.env.example`: com `AMBIENTE=producao`, ela se recusa a subir com senha de teste.
-2. **O site**, na Vercel, com a pasta `frontend` como raiz.
-3. **A ligação entre os dois:** em `frontend/vercel.json`, ponha esta regra antes da que já existe, com o endereço da sua API:
+O site e a API vão para a Vercel, em dois projetos ligados a este mesmo repositório, e o banco para o Supabase. Os planos grátis bastam para o portfólio; a Vercel pede um plano pago para loja que vende de verdade.
 
-```json
-{ "source": "/api/:caminho*", "destination": "https://ENDERECO-DA-SUA-API/:caminho*" }
+1. **O site.** Na Vercel, importe o repositório com a pasta `frontend` em **Root Directory** e publique. Guarde o endereço que ele ganhar. Por enquanto a loja abre, mas não vende.
+2. **O banco.** No Supabase, crie um projeto na região São Paulo. Em **Connect > Transaction pooler**, copie o endereço da porta 6543, ponha a senha do banco no lugar de `[YOUR-PASSWORD]` (sem os colchetes, só com letras e números) e `?sslmode=require` no fim.
+3. **As variáveis.** Em `backend/.env.producao`, que fica só na sua máquina, preencha `SITE_URL` com o endereço do passo 1 e `DATABASE_URL` com o do passo 2. As senhas já estão lá. Se o arquivo não existir, veja [backend/README.md](backend/README.md#publicar).
+4. **A API.** Na Vercel, importe o repositório de novo, agora com a pasta `backend`. Cole o conteúdo do `.env.producao` em **Environment Variables** e publique. A própria publicação cria as tabelas e põe os sabores.
+5. **A ligação.** No projeto do site, crie a variável `API_URL` com o endereço principal da API, o que aparece em **Domains** (os endereços compridos, de cada publicação, pedem login), e publique o site de novo.
+6. **A conferência.** Ela olha as páginas, a API, o banco, a entrega e o painel, sem comprar nada, e diz o que arrumar:
+
+```bash
+npm --prefix frontend run no-ar -- https://ENDERECO-DO-SITE
 ```
+
+Depois disso, cada `git push` na `main` publica o site e a API sozinho.
 
 Os comandos abaixo são todos de dentro de `frontend/`. Os do backend estão em [backend/README.md](backend/README.md).
 
@@ -133,6 +140,7 @@ Os comandos abaixo são todos de dentro de `frontend/`. Os do backend estão em 
 | `npm run build` | Confere os tipos e gera a versão final em `dist/` |
 | `npm run preview` | Mostra a versão final em http://localhost:5191 |
 | `npm run testes` | Testa as regras da caixa, da entrega, do carrinho, do endereço, do pagamento e da conta de proteína, e confere se o site e a API dizem os mesmos preços |
+| `npm run no-ar -- https://...` | Confere a loja publicada, sem comprar nada |
 | `npm run fotos` | Recorta as fotos de `materiais/fotos` e grava em `public/img`. Com um nome no fim (`npm run fotos -- hero-`), refaz só essas |
 | `npm run embalagens` | Refaz as embalagens de todos os sabores (precisa do Chrome instalado) |
 

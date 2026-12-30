@@ -49,7 +49,28 @@ Eles usam o PostgreSQL do Docker, em um banco separado (`jibbo_teste`), que é c
 - **Cada um vê só o seu.** Um pedido abre com a chave dele ou com o número mais o e-mail. Há limite de tentativas na senha do painel, na busca de pedido e nos cupons.
 - **Dado pessoal tem prazo.** Nome, contato, CPF e endereço são apagados 90 dias depois de um cancelamento e 5 anos depois de uma entrega.
 
-Quem cuida dos vencimentos, dos e-mails e da limpeza é uma varredura a cada 20 segundos, dentro da própria API. Em hospedagem que dorme, como a Vercel, um agendador chama `/tarefas/varrer`. No plano grátis da Vercel ele só roda uma vez por dia: um Pix vencido ainda é tratado quando alguém abre o pedido, mas o ideal é chamar a cada minuto.
+Quem cuida dos vencimentos, dos e-mails e da limpeza é uma varredura a cada 20 segundos, dentro da própria API. Em hospedagem que dorme, como a Vercel, um agendador chama `/tarefas/varrer` a cada 15 minutos, o menor intervalo do plano grátis. Um Pix vencido também é tratado quando alguém abre o pedido ou faz outra compra.
+
+## Publicar
+
+O passo a passo, com o site e o banco, está no [README da raiz](../README.md#como-publicar). Estas são as variáveis do projeto da API:
+
+| Variável | Para quê |
+| --- | --- |
+| `SITE_URL` | Endereço do site, com https, para os links dos e-mails |
+| `DATABASE_URL` | Endereço do banco no Supabase, pela Transaction pooler (porta 6543). Também serve a `POSTGRES_URL` que o Marketplace da Vercel cria |
+| `PAINEL_SENHA` | Senha de `/painel`, com 12 caracteres ou mais |
+| `SEGREDO` | Assina o painel, os links de pedido e os avisos de pagamento, com 32 ou mais |
+| `CRON_SECRET` | Senha que o agendador usa, com 16 ou mais |
+| `SMTP_URL` e `EMAIL_DE` | Opcionais: sem elas, os e-mails só aparecem no painel |
+
+Elas ficam em `backend/.env.producao`, fora do Git. Para criar uma senha nova: `.venv\Scripts\python -c "import secrets; print(secrets.token_urlsafe(48))"`. Sem alguma das cinco primeiras, a publicação falha e o registro diz qual falta. Trocar o `SEGREDO` derruba o acesso ao painel e os links de pedido já enviados.
+
+- **Versão de teste:** o endereço que a Vercel cria para cada branch usa o mesmo banco, então ele não mexe nas tabelas.
+- **Agendador:** fica em `vercel.json`, na chave `schedules`, que a Vercel ainda chama de beta. Dá para ver e rodar em **Observability > Schedules**. Ele também mantém acordado o banco grátis do Supabase, que pausa após uma semana parado.
+- **Tabela nova:** ligue o RLS dela na migração (`ALTER TABLE nome ENABLE ROW LEVEL SECURITY`). O Supabase publica as tabelas em uma API própria, e é isso que a mantém fechada. Um teste avisa se faltar.
+
+Para outra hospedagem, use o `Dockerfile` com um PostgreSQL, `AMBIENTE=producao` e `PROXIES` com o número de servidores na frente da API.
 
 ## Mudar uma tabela
 

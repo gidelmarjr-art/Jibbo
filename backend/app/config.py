@@ -20,7 +20,8 @@ class Config(BaseSettings):
     ambiente: Literal["local", "producao"] = "producao" if NA_VERCEL else "local"
     # POSTGRES_URL é o nome que o Supabase cria na Vercel
     database_url: str = Field("postgresql://jibbo:jibbo@127.0.0.1:5450/jibbo", validation_alias=AliasChoices("DATABASE_URL", "POSTGRES_URL"))
-    origens: str = "http://localhost:5190,http://localhost:5191"
+    # quem pode chamar a API direto do navegador. O site não precisa: ele passa por /api
+    origens: str = "" if NA_VERCEL else "http://localhost:5190,http://localhost:5191"
     # endereço do site, para os links dos e-mails
     site_url: str = "http://localhost:5190"
 
@@ -51,6 +52,8 @@ class Config(BaseSettings):
                 raise ValueError("Em produção, defina PAINEL_SENHA (12 caracteres ou mais) e SEGREDO (32 ou mais).")
             if not self.site_url.startswith("https://"):
                 raise ValueError("Em produção, defina SITE_URL com o endereço https do site.")
+            if NA_VERCEL and len(self.cron_secret) < 16:
+                raise ValueError("Na Vercel, defina CRON_SECRET (16 caracteres ou mais): é a senha do agendador, que vence Pix e manda e-mail.")
             if self.banco.host in ("localhost", "127.0.0.1"):
                 raise ValueError("Em produção, ligue um banco: DATABASE_URL ou POSTGRES_URL.")
         return self

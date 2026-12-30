@@ -114,6 +114,14 @@ def test_reserva_vence_e_as_barras_voltam(loja, comprar, dono, estoque, passar_o
     assert cobranca_de(p["numero"]).situacao == "devolvida" and ver(loja, p, dono)["situacao"] == "cancelado" and estoque("mirtilo") == 200
 
 
+def test_abrir_o_pedido_ja_vence_a_reserva(loja, comprar, dono, estoque, passar_o_tempo):
+    p = comprar()
+    passar_o_tempo(p["numero"], 121)
+    visto = ver(loja, p, dono)
+    assert (visto["situacao"], visto["motivo"], visto["pagamento"]["pix"]) == ("cancelado", "pix_vencido", None)
+    assert estoque("mirtilo") == 200
+
+
 def test_pedir_outro_codigo_depois_da_reserva(loja, comprar, dono, estoque, passar_o_tempo):
     p = comprar()
     passar_o_tempo(p["numero"], 121)

@@ -94,7 +94,8 @@ export function EtapaEntrega({ entrega, consulta }: { entrega: Entrega | null; c
     <form id="etapa" ref={form} onSubmit={seguir} noValidate className="grid gap-x-[3vw] gap-y-9 xl:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
       <div className="space-y-7">
         <section aria-labelledby="t-dados">
-          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-6"><h2 id="t-dados" className={h}>Quem recebe</h2><button type="button" className="texto-link -my-2 py-2" onClick={() => { mudar({ dados: EXEMPLO.dados, rascunho: { ...EXEMPLO.endereco, id: rascunho?.id ?? '' }, cep: EXEMPLO.endereco.cep }); setEDados({}); setEEnd({}); }}>Preencher com um exemplo</button></div>
+          <h2 id="t-dados" className={`${h} mb-3`}>Quem recebe</h2>
+          <p className="aviso-teste mb-3"><span>Esta loja é de demonstração. <strong>Não use os seus dados de verdade.</strong></span><button type="button" className="texto-link min-h-11" onClick={() => { mudar({ dados: EXEMPLO.dados, rascunho: { ...EXEMPLO.endereco, id: rascunho?.id ?? '' }, cep: EXEMPLO.endereco.cep }); setEDados({}); setEEnd({}); }}>Preencher com um exemplo</button></p>
           <div className="campos">
             <Campo className="col-span-12 sm:col-span-7" {...campo('nome')} rotulo="Nome e sobrenome" autoComplete="name" maxLength={80} />
             <Campo className="col-span-12 sm:col-span-5" {...campo('cpf')} rotulo="CPF, para a nota" mascara={mascaraCpf} inputMode="numeric" autoComplete="off" />
